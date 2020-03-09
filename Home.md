@@ -66,4 +66,19 @@ The *arm-template.json* contains application configuration information for azure
 ### The application source files
 If you started from scratch with the SAFE template then it will have created Server/Client/Shared folder within a src folder. 
 #### Shared
-The *src/Share/Shared.fs* contains the `BondFilm` and `Character` models. As the file name implies this model structure is shared across the Server and Client components. We'll be building on this as the project grows but for now the model components are - 
+The *src/Share/Shared.fs* contains the `BondFilm` and `Character` models. As the file name implies this model structure is shared across the Server and Client components. We'll be building on this as the project grows but for now the model components are-
+```f#
+ type Character = { Name: string; Actor: string } 
+```
+This defines an F# Record type named `Character` with fields `Name` and `Actor`, both of type string.
+```f#
+type BondFilm = {
+    SequenceId: int
+    Title: string
+    Synopsis: string
+    Bond: string
+    M: string option 
+    Q: string option
+    TheEnemy: Character list
+    TheGirls: Character list}
+```
