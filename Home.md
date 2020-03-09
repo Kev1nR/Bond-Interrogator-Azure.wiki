@@ -34,3 +34,5 @@ dotnet new SAFE --layout fulma-hero --deploy azure -o Bond-Interrogator-Azure
 ```
 
 If you created new from the SAFE template you will see the "Hero" version of the Counter app. If you cloned the *Bond-Interrogator-Azure* you will see the following:
+
+![](https://github.com/Kev1nR/Bond-Interrogator-Wiki/blob/master/bi.png)
