@@ -1,3 +1,8 @@
-#The Bond Interrogator
-baSDASD
-asd
+# The Bond Interrogator
+## A SAFE-stack tutorial
+This tutorial is both a record for myself and, maybe, a helpful step-by-step guide to developing a website with the SAFE-Stack. I'm familiar with - and a great fan of - F# but, despite a few decades as a developer, I've unintentionally managed to avoid much in the way of web-development, so for me this is going to be a foray into that arena too.
+
+The finished website will be a Bond film catalogue along with rating/reviews and will exercise all the components of the SAFE-Stack. This first blog section deals with setting up the environment and getting to work on the basic page: a title page with drop-down film selector.
+
+### Setting up the environment
+Not much point in my duplicating the SAFE-Stack pages so visit the [SAFE-Stack quickstart page](https://safe-stack.github.io/docs/quickstart/), if you haven't already. Whilst you're there I highly recommended reading through the site.
