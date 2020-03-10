@@ -106,3 +106,36 @@ module Client
  #endif
  |> Program.run
 ```
+
+So what's happening here?  Well, after some references to `Elmish` and our own `App` modules we start the program loop with `Program.mkProgram init update view`. The `Program.mkProgram` takes an initialiser, an updater and a view component (these are now contained within our *App.fs* file) and sets up the Elmish Model-View-Update message loop. We pipe this through some debugging stages, but the next important stage is `Program.withReactBatched "elmish-app"` which is responsible for rendering the react view inside the "**elmish-app**" placeholder (this is in *index.html*). Finally we pipe into `Program.run`, which starts the MVU loop, initially with `init`, but subsequently with the output resulting from changes in `update`.
+
+Next up is *App.fs*. There's a lot going on in this file so I'll tackle it in stages. 
+
+##### Imports and model client-model state: 
+Copy the following code into *App.fs*, this sets up dependencies and implements a state model that we'll use within the client.
+```f#
+module App
+ open Elmish
+ open Fable.FontAwesome
+ open Fable.React
+ open Fable.React.Props
+ open Thoth.Fetch
+ open Fulma
+ open Shared
+
+ // As it implies ServerState will carry information about the state of our server
+ type ServerState =
+   | Idle
+   | Loading
+   | ServerError of string 
+
+(* The model holds data that you want to keep track of while the application is running in this case, we are keeping track of selection of Bond films from the dropdown selector. The initial value will be requested from server *)
+ type Model =
+      {
+          ValidationError : string option
+          ServerState : ServerState
+          BondFilm : BondFilm option
+          BondFilmList : BondFilm list option
+          CurrentFilm : int option
+      }
+```
