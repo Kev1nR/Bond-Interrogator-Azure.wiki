@@ -330,3 +330,11 @@ You'll also see an error in the `update` function because we're not handling the
          IsBurgerOpen = not currentModel.IsBurgerOpen }, Cmd.none
 ```
 This will now handle the `ToggleBurger` message updating the model with a toggled version of the `IsBurgerOpen` value.
+
+The final step in  implementing the burger menu is to update our main view to be aware of the burger menu state. In the view function modify the references to the `navBrand` and `navMenu` functions to pass in the required arguments -
+```f#
+       [ Container.container [ ]
+        [ navBrand (model.IsBurgerOpen) dispatch
+          navMenu (model.IsBurgerOpen)] ] 
+```
+And that's it; now you should see the burger menu activate when you shrink the browser down far enough. Clicking on the burger displays your menu items vertically.
