@@ -216,7 +216,7 @@ Dropdown.menu [ ]
 
 **Notice also** that these components have been extracted into small functions that provide conditional output - conditional on the parameters passed in. these functions are then called from the appropriate section of the containing `view` function.
 
-The `filmInfo` function populates a <h2> heading and the text of a <p> tag with the relevant contents of its model argument.
+The `filmInfo` function populates a \<h2\> heading and the text of a \<p\> tag with the relevant contents of its model argument.
 
 The last 2 files to examine in the *Client* folder are *Client.fsproj* and *index.html*. The former is a simple file that lists the required dependencies - and crucially their dependency order - within its `<ItemGroup>` tag. You'll be aware that dependency order within a normal F# project is determined by the ordering of the project files, the dependencies running top to bottom, well that's what this file is doing, it's showing the dependencies as *Client.fs -> App.fs -> ..\Shared\Shared.fs*.
 ```xml
@@ -294,3 +294,19 @@ let webApp = router {
 We'll add *Burger menu* handling to enhance the responsive design. The effect of this will be to move the Navmenu items into a burger menu when displayed on a tablet or smaller screen. 
 The changes required are all applied to the *App.fs* file. 
 Let's first modify the existing `navBrand` function to conditionally display the burger menu. Update the `navBrand` function as follows:
+```f#
+let navBrand <span style="color:red;">isBurgerOpen dispatch</span> =
+     Navbar.Brand.div [ ]
+         [ Navbar.Item.a
+             [ Navbar.Item.Props [] ]
+             [ img [ Src "007_tranparent.png"
+                     Alt "Logo" ] ]
+           Navbar.burger 
+             [ Modifiers [ ]
+               CustomClass (if isBurgerOpen then "is-active" else "")
+               Props [
+                 OnClick (fun _ -> dispatch ToggleBurger) ] ]
+             [ span [ ] [ ]
+               span [ ] [ ]
+               span [ ] [ ] ] ]
+```
