@@ -271,5 +271,18 @@ At this point the *Server* folder contains just a few files: *paket.reference*, 
 </Project> 
 ```
 
-
+The work of providing data to our app, and dispatching data from it is performed by *Server.fs*. From the originally generated *Server.fs* files I've changed very little; after some assignments, and before the server pipeline is configured and run, I've hard-coded a list of `BondFilm` items to serve up to our client (truncated here so refer to the repo for this step).
+```f#
+let webApp = router {
+  get "/api/films" (fun next ctx -> 
+        task {
+             let movieList =
+                [
+                 {SequenceId = 1; Title = "Dr. No"...}
+                 {SequenceId = 2; Title = "From Russia with...}
+                 {SequenceId = 3; Title = "Goldfinger...}
+                ]
+            return! json movieList next ctx
+            }) } 
+```
 
