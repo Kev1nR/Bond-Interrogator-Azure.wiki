@@ -214,3 +214,26 @@ Dropdown.menu [ ]
         | _ -> yield Dropdown.Item.a [ ] [str "<Empty>" ] ] ] ] ] ] ] 
 ```
 
+**Notice also** that these components have been extracted into small functions that provide conditional output - conditional on the parameters passed in. these functions are then called from the appropriate section of the containing `view` function.
+
+The `filmInfo` function populates a <h2> heading and the text of a <p> tag with the relevant contents of its model argument.
+
+The last 2 files to examine in the *Client* folder are *Client.fsproj* and *index.html*. The former is a simple file that lists the required dependencies - and crucially their dependency order - within its `<ItemGroup>` tag. You'll be aware that dependency order within a normal F# project is determined by the ordering of the project files, the dependencies running top to bottom, well that's what this file is doing, it's showing the dependencies as *Client.fs -> App.fs -> ..\Shared\Shared.fs*.
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+     <PropertyGroup>
+         <TargetFramework>netstandard2.0</TargetFramework>
+         <DefineConstants>FABLE_COMPILER</DefineConstants>
+     </PropertyGroup>
+     <ItemGroup>
+         <None Include="index.html" />
+         <None Include="paket.references" />
+         <Compile Include="..\Shared\Shared.fs" />
+         <Compile Include="Version.fs" />
+         <Compile Include="App.fs" />
+         <Compile Include="Client.fs" />
+     </ItemGroup>
+     <Import Project="..\..\.paket\Paket.Restore.targets" />
+</Project> 
+```
