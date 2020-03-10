@@ -129,7 +129,9 @@ module App
    | Loading
    | ServerError of string 
 
-(* The model holds data that you want to keep track of while the application is running in this case, we are keeping track of selection of Bond films from the dropdown selector. The initial value will be requested from server *)
+(* The model holds data that you want to keep track of while the application is running in this case, 
+we are keeping track of selection of Bond films from the dropdown selector. 
+The initial value will be requested from server *)
  type Model =
       {
           ValidationError : string option
@@ -144,7 +146,8 @@ module App
 next add a very simple message handler. At this point we only need worry about whether we have Bond films loaded to select from, and to do something when the selection changes. 
 
 ```f#
-(* The Msg type defines what events/actions can occur while the application is running the state of the application changes *only* in reaction to these events *) 
+(* The Msg type defines what events/actions can occur while the application is running the 
+state of the application changes *only* in reaction to these events *) 
 type Msg = | BondFilmListLoaded of BondFilm list
            | BondFilmSelected of BondFilm
 ```
@@ -170,7 +173,10 @@ let initialFilms () =
          Cmd.OfPromise.perform initialFilms () BondFilmListLoaded
      initialModel, loadBondFilmsCmd
 
- (* The update function computes the next state of the application based on the current state and the incoming events/messages It can also run side-effects (encoded as commands) like calling the server via Http. These commands in turn, can dispatch messages to which the update function will react.*)
+ (* The update function computes the next state of the application based on the current state 
+and the incoming events/messages It can also run side-effects (encoded as commands) like calling 
+the server via Http. These commands in turn, can dispatch messages to which the update function 
+will react.*)
  let update (msg : Msg) (currentModel : Model) : Model * Cmd<Msg> =
      match currentModel.BondFilmList, msg with
      | Some _, BondFilmSelected b ->
@@ -186,5 +192,25 @@ let initialFilms () =
              CurrentFilm = None }
          nextModel, Cmd.none
      | _ -> currentModel, Cmd.none 
+```
+
+##### The UI:
+is mostly based on the generated Hero code, but with much of it stripped out (there is a lot of UI in the generated page that I'll be using later) and modified for this first pass, e.g. I've modified the `href` links in the `Navbar` and found a small graphic for the *007* icon. The biggest change was adding the dropdown films list which was a little more difficult than I expected, but scouring the **Fulma** and **Bulma** sites finally got me to a working version - interesting take away here is that the list is populated via options processing and yield statement constructs. 
+Notice that the dropdown item click event dispatches a `BondFilmSelected` message with a `BondFilm` payload.
+```F#
+Dropdown.menu [ ]
+    [ Dropdown.content [  ]
+      [
+        match model.BondFilmList with
+        | Some films ->
+            for m in films do
+              yield Dropdown.Item.a
+                [
+                  Dropdown.Item.IsActive ( model.CurrentFilm 
+                                           |> Option.fold (fun _ id -> id = m.SequenceId) false )
+                  Dropdown.Item.Props
+                     [ OnClick ( fun _ -> dispatch (BondFilmSelected m)) ]
+                 ] [str m.Title ]
+        | _ -> yield Dropdown.Item.a [ ] [str "<Empty>" ] ] ] ] ] ] ] 
 ```
 
