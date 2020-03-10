@@ -294,8 +294,11 @@ let webApp = router {
 We'll add *Burger menu* handling to enhance the responsive design. The effect of this will be to move the Navmenu items into a burger menu when displayed on a tablet or smaller screen. 
 The changes required are all applied to the *App.fs* file. 
 Let's first modify the existing `navBrand` function to conditionally display the burger menu. Update the `navBrand` function as follows:
-```f#
-let navBrand <span style="color:red;">isBurgerOpen dispatch</span> =
+```f# 
+let navBrand
+```a
+
+``` isBurgerOpen dispatch``</span>```f# =
      Navbar.Brand.div [ ]
          [ Navbar.Item.a
              [ Navbar.Item.Props [] ]
