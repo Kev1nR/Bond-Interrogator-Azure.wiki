@@ -285,4 +285,12 @@ let webApp = router {
             return! json movieList next ctx
             }) } 
 ```
+##### There are a few more things to note:
+* There is only one route here but more can be listed one after the other, the route that is followed is the first match so take care of ordering where you use wild card placeholders.
+* The route is wrapped as a task {} so it runs asynchronously
+* The `return!` from the task presents the payload as *json* due to the serializer <code>return! **json** movieList next ctx</code>
 
+### Adding Burger menu handling
+We'll add *Burger menu* handling to enhance the responsive design. The effect of this will be to move the Navmenu items into a burger menu when displayed on a tablet or smaller screen. 
+The changes required are all applied to the *App.fs* file. 
+Let's first modify the existing `navBrand` function to conditionally display the burger menu. Update the `navBrand` function as follows:
