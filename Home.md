@@ -82,3 +82,5 @@ type BondFilm = {
     TheEnemy: Character list
     TheGirls: Character list}
 ```
+#### Client
+The standard SAFE template sample project is a counter application which contains the entire client code within the *src/Client/Client.fs* file: intialisation, message processing, UI and the Elmish Program loop. In this project I've followed the structure of the SAFE Dojo and split out the strictly Elmish program loop set up into *src/Client/Client.fs*, the initialisation, message processing, UI is in the *src/Client/App.fs*. Also in the Client folder is the *index.html* and *Client.fsproj* and the public folder containing static distribution files such as images.
