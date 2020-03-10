@@ -338,4 +338,7 @@ The final step in  implementing the burger menu is to update our main view to be
           navMenu (model.IsBurgerOpen)] ] 
 ```
 And that's it; now you should see the burger menu activate when you shrink the browser down far enough. Clicking on the burger displays your menu items vertically.
-![Bond Interrogator - Burger menu closed](https://github.com/Kev1nR/Bond-Interrogator-Wiki/blob/master/burgerclosed.png)![Bond Interrogator - Burger menu open](https://github.com/Kev1nR/Bond-Interrogator-Wiki/blob/master/burgeropen.png)
+
+![Bond Interrogator - Burger menu closed](https://github.com/Kev1nR/Bond-Interrogator-Wiki/blob/master/burgerclosed.png)
+
+![Bond Interrogator - Burger menu open](https://github.com/Kev1nR/Bond-Interrogator-Wiki/blob/master/burgeropen.png)
