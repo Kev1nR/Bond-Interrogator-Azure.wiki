@@ -295,8 +295,7 @@ We'll add *Burger menu* handling to enhance the responsive design. The effect of
 The changes required are all applied to the *App.fs* file. 
 Let's first modify the existing `navBrand` function to conditionally display the burger menu. Update the `navBrand` function as follows:
 ```f# 
-let navBrand
-```<span style="color: red">isBurgerOpen dispatch</span> =
+let navBrand isBurgerOpen dispatch =
      Navbar.Brand.div [ ]
          [ Navbar.Item.a
              [ Navbar.Item.Props [] ]
@@ -311,3 +310,23 @@ let navBrand
                span [ ] [ ]
                span [ ] [ ] ] ]
 ```
+Notice that `navBrand` now accepts two new arguments `isBurgerOpen` and `dispatch`, the first is a boolean value that we'll add to our view model, and the second is the dispatcher function that handles messages. The `Navbar.burger` component comes from the **Fulma** library and, as you can see, we set the display of the burger menu according to the value of `isBurgerOpen`. Finally clicking the burger menu dispatches a `ToggleBurger`  message to the dispatch function.
+We need to make a simpler change to the existing `navMenu` function to respond according to the state of the burger menu. Modify the `navMenu` function as follows:
+
+```f#
+let navMenu isBurgerOpen =
+     Navbar.menu [ Navbar.Menu.IsActive isBurgerOpen ]
+     ... 
+```
+Here we just add a new boolean argument `isBurgerOpen` and use it to set the state of the `Navbar.Menu.IsActive` property.
+
+Next we need to add the `IsBurgerOpen` property to our view model and add the `ToggleBurger` message to our message handler.
+Update `Model` in *App.fs* to add a new property `IsBurgerOpen : bool` then add a new message `ToggleBurger` to the `Msg` discriminated union in *App.fs*.
+You'll get an error for the `initialModel` record state now because it doesn't have an `IsBurgerOpen` property, so add it, setting its initial value to false.
+You'll also see an error in the `update` function because we're not handling the `ToggleBurger` DU state of `Msg`, so add the following line to update:
+```F#
+| _, ToggleBurger -> 
+        { currentModel with 
+         IsBurgerOpen = not currentModel.IsBurgerOpen }, Cmd.none
+```
+This will now handle the `ToggleBurger` message updating the model with a toggled version of the `IsBurgerOpen` value.
