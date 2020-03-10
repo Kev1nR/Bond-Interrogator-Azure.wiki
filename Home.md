@@ -339,6 +339,6 @@ The final step in  implementing the burger menu is to update our main view to be
 ```
 And that's it; now you should see the burger menu activate when you shrink the browser down far enough. Clicking on the burger displays your menu items vertically.
 
-![Burger menu closed](https://github.com/Kev1nR/Bond-Interrogator-Wiki/blob/master/burgerclosed.png)
-![Burger menu open](https://github.com/Kev1nR/Bond-Interrogator-Wiki/blob/master/burgeropen.png)
+![Burger menu closed](https://github.com/Kev1nR/Bond-Interrogator-Wiki/blob/master/BurgerClosed.png)
+![Burger menu open](https://github.com/Kev1nR/Bond-Interrogator-Wiki/blob/master/BurgerOpen.png)
 
