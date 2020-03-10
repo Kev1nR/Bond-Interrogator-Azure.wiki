@@ -296,9 +296,7 @@ The changes required are all applied to the *App.fs* file.
 Let's first modify the existing `navBrand` function to conditionally display the burger menu. Update the `navBrand` function as follows:
 ```f# 
 let navBrand
-```a
-
-``` isBurgerOpen dispatch``</span>```f# =
+```<span style="color: red">isBurgerOpen dispatch</span> =
      Navbar.Brand.div [ ]
          [ Navbar.Item.a
              [ Navbar.Item.Props [] ]
