@@ -239,4 +239,37 @@ The last 2 files to examine in the *Client* folder are *Client.fsproj* and *inde
 ```
 
 The *index.html* is a very simple html file that, most importantly, sets the placeholder for the `elmish-app`. Recall that we reference this placeholder with *Client.fs* when we issued the command <code>Program.withReactBatched "**elmish-app**"</code>.
+```xml
+<!doctype html>
+ <html>
+    <head>
+      <title>Bond Interrogator</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <link rel="shortcut icon" type="image/png" href="/favicon.png"/>
+    </head>
+    <body>
+        <div id="elmish-app"></div> 
+    </body>
+ </html>
+```
+#### Server
+At this point the *Server* folder contains just a few files: *paket.reference*, *Server.fsproj* and *Server.fs*. Like *Client.fsproj*, *Server.fsproj* contains the dependency references and ordering, you'll notice that we also list *..\Shared\Shared.fs* in here; an important concept of the SAFE stack is that we can easily share components between Client and Server like this.
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk.Web">
+     <PropertyGroup>
+         <OutputType>Exe</OutputType>
+         <TargetFramework>netcoreapp2.2</TargetFramework>
+     </PropertyGroup>
+     <ItemGroup>
+         <None Include="paket.references" />
+         <Compile Include="..\Shared\Shared.fs" />
+         <Compile Include="Server.fs" />
+     </ItemGroup>
+     <Import Project="..\..\.paket\Paket.Restore.targets" />
+</Project> 
+```
+
+
 
