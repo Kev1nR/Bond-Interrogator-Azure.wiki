@@ -139,3 +139,52 @@ module App
           CurrentFilm : int option
       }
 ```
+
+##### Message handling: 
+next add a very simple message handler. At this point we only need worry about whether we have Bond films loaded to select from, and to do something when the selection changes. 
+
+```f#
+(* The Msg type defines what events/actions can occur while the application is running the state of the application changes *only* in reaction to these events *) 
+type Msg = | BondFilmListLoaded of BondFilm list
+           | BondFilmSelected of BondFilm
+```
+
+##### Initialisation and updates : 
+`initialFilms()` is our api call to retrieve a list of all Bond films in our database. Following that the `init` function is the same `init` that is passed to the Elmish `Program.mkProgram`, it sets a default initialisation value for our Bond film and issues that along with a command to load Bond films via the api.
+Finally the `update` function is the same `update` function that is passed to the Elmish `Program.mkProgram` and is responsible for capturing and forwarding (or directly handling in this case) updates to our model and any subsequent commands.
+In the cases below the message processor either initialises a default state (`BondFilmListLoaded`) or updates existing state (`BondFilmSelected`).
+Let's examine the message processing a bit more closely. The `update` function gets a new message `msg: Msg` and the current model state `currentModel : Model`. At this stage the updater simply matches against the msg and acts accordingly: 
+if we have a `BondFilmListLoaded` message then the pattern matches its films payload and updates `currentModel` to populate the dropdown films list; similarly a `BondFilmSelected` message is pattern matched to extract the film details, update the `currentModel` and populate the film title and synopsis details on the page; there is also a default message handler. In all cases the new model (if changed) is returned along with a `Cmd.none` message, that effectively ends the message processing.
+```f#
+let initialFilms () =
+ Fetch.fetchAs<BondFilm list> "/api/films"
+ (* defines the initial state and initial command (= side-effect) of the application *)
+ let init () : Model * Cmd<Msg> =
+     let initialModel = { 
+                        ValidationError = None;
+                      ServerState = Loading;
+          BondFilm = None;
+          BondFilmList = None;
+          CurrentFilm = None }
+     let loadBondFilmsCmd =
+         Cmd.OfPromise.perform initialFilms () BondFilmListLoaded
+     initialModel, loadBondFilmsCmd
+
+ (* The update function computes the next state of the application based on the current state and the incoming events/messages It can also run side-effects (encoded as commands) like calling the server via Http. These commands in turn, can dispatch messages to which the update function will react.*)
+ let update (msg : Msg) (currentModel : Model) : Model * Cmd<Msg> =
+     match currentModel.BondFilmList, msg with
+     | Some _, BondFilmSelected b ->
+         printf "BondFilmSelected msg"
+         let nextModel = { currentModel with BondFilm = Some b; CurrentFilm = Some b.SequenceId }
+         nextModel, Cmd.none
+     | _, BondFilmListLoaded films ->
+         let nextModel = { 
+             ValidationError = None;
+             ServerState = Loading;
+             BondFilm = None;
+             BondFilmList = Some films;
+             CurrentFilm = None }
+         nextModel, Cmd.none
+     | _ -> currentModel, Cmd.none 
+```
+
