@@ -238,5 +238,5 @@ The last 2 files to examine in the *Client* folder are *Client.fsproj* and *inde
 </Project> 
 ```
 
-The *index.html* is a very simple html file that, most importantly, sets the placeholder for the `elmish-app`. Recall that we reference this placeholder with *Client.fs* when we issued the command `Program.withReactBatched "`**`elmish-app`**`"`.
+The *index.html* is a very simple html file that, most importantly, sets the placeholder for the `elmish-app`. Recall that we reference this placeholder with *Client.fs* when we issued the command <code>Program.withReactBatched "**elmish-app**"</code>.
 
