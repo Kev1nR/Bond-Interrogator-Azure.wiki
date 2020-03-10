@@ -342,3 +342,22 @@ And that's it; now you should see the burger menu activate when you shrink the b
 ![Burger menu closed](https://github.com/Kev1nR/Bond-Interrogator-Wiki/blob/master/BurgerClosed.png)
 ![Burger menu open](https://github.com/Kev1nR/Bond-Interrogator-Wiki/blob/master/BurgerOpen.png)
 
+#### Conclusion
+That's all for this stage. At this point, all being well, you should be able to navigate to the root of the Bond Interrogator app and execute
+`fake build -t Run` to spin up the server (on port 8085) and application ui (on port 8080). It should look similar to the screen shot above and you should be able to select Bond films from the drop down list and see some placeholder information.
+Play around with the server and client code: add more movies, change the layout of the UI, see what happens if you change the message processor. If you're intending to follow along with the code though you should reset to something similar to the **Scene1** branch of my git repository.
+
+**Next up** I'll be migrating the data up to an Azure table repository to bring in the 'A' of the SAFE stack.
+
+#### Resources
+* [SAFE-Stack documentation](https://safe-stack.github.io) - Detailed documentation for the whole SAFE-Stack
+* [Saturn](https://saturnframework.org/docs/) - F# Server-side web development based on the MVC pattern
+* [Azure](https://docs.microsoft.com/en-us/azure/guides/developer/azure-developer-guide) - A comprehensive cloud platform from Microsoft
+* [Fable](https://fable.io/) - F# -> Javascript transpiler
+* [Elmish](https://elmish.github.io/) - F# port of the Elm web application library that uses the Model, View, Update pattern
+* [Fulma](https://fulma.github.io/Fulma/) - F# port of the [Bulma](https://bulma.io/) CSS library
+
+##### Sample code resources
+* [SAFE Dojo](https://github.com/CompositionalIT/SAFE-Dojo/)
+* [SAFE-BookStore](https://github.com/SAFE-Stack/SAFE-BookStore)
+* and of course there is the Counter starter app provided by the SAFE-Stack template.
