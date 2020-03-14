@@ -34,3 +34,4 @@ fake build --target appservice
      -e pricingTier=<pricingTier> (optional)
 ```
 
+however, this resulted in an exception being thrown that made reference to a missing _tenant ID_. If you examine your recently created **app registration** on Azure you should see that a _tenant ID_ is listed, so take a copy of this to pass to the command above. You'll notice there is no _-e tenantId=<tenantId>_ option in the build command so, at this point, you'll need to edit the _build.fsx_ script to accept it.
