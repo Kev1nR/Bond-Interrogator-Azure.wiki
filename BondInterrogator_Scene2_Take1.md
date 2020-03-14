@@ -5,3 +5,11 @@ The complete code for this section is contained in **Scene2** of the Github repo
 git clone --single-branch --branch Scene2 https://github.com/Kev1nR/Bond-Interrogator-Azure.git
 
 In this section we're going to perform two Azure related tasks: first we'll setup an Azure environment to allow us to host the website on Azure as an AppService, then we'll move our hard-coded Bond film data (currently a set of `BondFilm` records in the _Server.fs_ _/api/films_ route) up to an Azure Table repository, and similarly we'll add some character images and have those served up from an Azure Blob container.
+
+## Hosting "The Bond Interrogator" on Azure
+[Azure](https://azure.microsoft.com) is a comprehensive cloud-based solution offering a very wide range of cloud computing services: application hosting, data analytics, data storage and Software as a Service (SaaS) to name a few.
+
+### Creating an Azure account
+If you don't already have an Azure account you can set one up for free which allows limited use of Azure services, but more than enough for this purpose.
+**Note** the standard Free trial requires that you use a credit card, but _this will not be charged unless you remove the credit limit option_. 
+There are other methods to obtain free access which may be more suitable, or give you more options, e.g. if you have a developer MSDN license.
