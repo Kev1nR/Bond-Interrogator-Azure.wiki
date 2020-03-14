@@ -19,5 +19,6 @@ There are other methods to obtain free access which may be more suitable, or giv
 For the standard free trial access go to the [Azure](https://azure.microsoft.com/) site and click the "Start for free" button and follow the prompts.
 
 ### Configure Azure to host your site
-A lot of the configuration work is done for you in the SAFE stack setup when you chose the _--deploy azure_ option; however, you'll also need to do a fair amount of work within your Azure account to prepare it. Read through the [SAFE documentation - Deploy to App Service to get started](https://safe-stack.github.io/docs/template-appservice/). 
+A lot of the configuration work is done for you in the SAFE stack setup when you chose the _--deploy azure_ option; however, you'll also need to do a fair amount of work within your Azure account to prepare it. Read through the [SAFE documentation - Deploy to App Service to get started](https://safe-stack.github.io/docs/template-appservice/).
+
 **Note** I experienced a number of problems following these SAFE documentation instructions: the app wouldn't build and when I fixed that problem it wouldn't deploy. I describe those issues and fixes below.
