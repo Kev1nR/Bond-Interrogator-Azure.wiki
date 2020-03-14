@@ -15,3 +15,4 @@ For the standard free trial access go to the [Azure](https://azure.microsoft.com
 If you don't already have an Azure account you can set one up for free which allows limited use of Azure services, but more than enough for this purpose.
 **Note** the standard Free trial requires that you use a credit card, but _this will not be charged unless you remove the credit limit option_. 
 There are other methods to obtain free access which may be more suitable, or give you more options, e.g. if you have a developer MSDN license.
+For the standard free trial access go to the [Azure](https://azure.microsoft.com/) site and click the "Start for free" button and follow the prompts.
