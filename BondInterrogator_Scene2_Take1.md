@@ -23,4 +23,4 @@ A lot of the configuration work is done for you in the SAFE stack setup when you
 
 **Note** I experienced a number of problems following these SAFE documentation instructions: the app wouldn't build and when I fixed that problem it wouldn't deploy. I describe those issues and fixes below.
 
-**Problem 1 - won't build due to missing 'Tenant ID'**. The  instructions advise use of the following fake build command:
+__Problem 1 - won't build due to missing 'Tenant ID'__. The  instructions advise use of the following fake build command:
