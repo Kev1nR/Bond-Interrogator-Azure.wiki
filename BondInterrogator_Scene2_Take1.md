@@ -14,5 +14,10 @@ For the standard free trial access go to the [Azure](https://azure.microsoft.com
 ### Creating an Azure account
 If you don't already have an Azure account you can set one up for free which allows limited use of Azure services, but more than enough for this purpose.
 **Note** the standard Free trial requires that you use a credit card, but _this will not be charged unless you remove the credit limit option_. 
-There are other methods to obtain free access which may be more suitable, or give you more options, e.g. if you have a developer MSDN license.
+There are other methods to obtain free access which may be more suitable, or give you more options, e.g. if you have a developer MSDN license.The
+
 For the standard free trial access go to the [Azure](https://azure.microsoft.com/) site and click the "Start for free" button and follow the prompts.
+
+### Configure Azure to host your site
+A lot of the configuration work is done for you in the SAFE stack setup when you chose the --deploy azure option; however, you'll also need to do a fair amount of work within your Azure account to prepare it. Read through the SAFE documentation - Deploy to App Service to get started. 
+Note I experienced a number of problems following these SAFE documentation instructions: the app wouldn't build and when I fixed that problem it wouldn't deploy. I describe those issues and fixes below.
