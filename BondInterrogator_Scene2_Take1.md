@@ -22,3 +22,5 @@ For the standard free trial access go to the [Azure](https://azure.microsoft.com
 A lot of the configuration work is done for you in the SAFE stack setup when you chose the _--deploy azure_ option; however, you'll also need to do a fair amount of work within your Azure account to prepare it. Read through the [SAFE documentation - Deploy to App Service to get started](https://safe-stack.github.io/docs/template-appservice/).
 
 **Note** I experienced a number of problems following these SAFE documentation instructions: the app wouldn't build and when I fixed that problem it wouldn't deploy. I describe those issues and fixes below.
+
+**Problem 1 - won't build due to missing 'Tenant ID'**. The  instructions advise use of the following fake build command:
