@@ -152,3 +152,17 @@ I'm going to use the Azure Table service to created data stores for the Bond fil
 <td>Click the blue '+' to add a new table</td>
 </tr>
 </table>
+
+The BondFilm table is structured as follows:
+
+SequenceId integer
+
+Title string
+
+Synopsis string
+
+Bond string
+
+M string
+
+Q string
