@@ -181,13 +181,13 @@ The combination of _PartitionKey_ and _RowKey _provide unique access to each row
 ### Creating a Blob container
 As you'd expect **Blob containers** are for storing **Blobs** (binary large objects) such as whole documents, music, video and images. Blob data is unstructured and you just upload each media item into an appropriately named container; however, you can add a virtual folder structure by including '/' in your blob name. 
 
-1. From your storage account option locate the Blob service option.
-2. Click Containers 
-3. Add a new container called bond-film-media.
-The source code folder src/Client/public contains some images for use within page components of the Bond Interrogator app. These will be uploaded to the Azure bond-film-media container.
+1. From your storage account option locate the **Blob service** option.
+2. Click **Containers** 
+3. Add a new container called **bond-film-media**.
+> The source code folder _src/Client/public_ contains some images for use within page components of the **Bond Interrogator** app. These will be uploaded to the Azure **bond-film-media** container.
 4. To create a Blob media item - 
-    1. click the Upload option, 
+    1. click the _Upload _option, 
     2. select a file from your local filesystem, 
-    3. Before you click the Upload button click on the Advanced dropdown and type the film's Sequence id into the "Upload to folder" text box (e.g. Dr. No = 1, From Russia with Love = 2, ...); this will add some structure to the bond-film-media container by segregating the media items according to the film id.
+    3. Before you click the **Upload **button click on the _Advanced _dropdown and type the film's _Sequence id_ into the "Upload to folder" text box (e.g. Dr. No = 1, From Russia with Love = 2, ...); this will add some structure to the **bond-film-media** container by segregating the media items according to the film id.
     4. Click upload and wait for the upload to complete.
-5. Now we have a number of images uploaded we can reference them in the website; however, at the moment they have long, and possibly unintuitive, URLs like https://?????storageaccount.blob.core.windows.net/bond-film-media/1/dr. no bond.jpg, but what we'd like is some means to reference each media item in a consistent way and for this we can make use of metadata. 
+5. Now we have a number of images uploaded we can reference them in the website; however, at the moment they have long, and possibly unintuitive, URLs like **https://?????storageaccount.blob.core.windows.net/bond-film-media/1/dr**. no bond.jpg, but what we'd like is some means to reference each media item in a consistent way and for this we can make use of _metadata_. 
