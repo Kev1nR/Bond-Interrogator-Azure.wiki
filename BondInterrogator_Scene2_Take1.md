@@ -125,7 +125,7 @@ _**Note** you can of course store your data elsewhere: static file, some other N
 ### Creating a Storage account
 |||
 |:---|---:|
-|Login to your [Azure portal[(https://portal.azure.com/) and you'll see a **Create a resource** menu option in the left navigation bar.  Click this and scroll down to the **Storage** item to view the **Storage account** option. |fred|
+|Login to your [Azure portal]¥(https://portal.azure.com/) and you'll see a **Create a resource** menu option in the left navigation bar.  Click this and scroll down to the **Storage** item to view the **Storage account** option. |fred|
 |At this point I would recommend clicking the Quickstart tutorial which will guide you through the setup of your storage account - just accept the defaults, you'll need to create a new Resource group if you don't have one already.||
 
 
