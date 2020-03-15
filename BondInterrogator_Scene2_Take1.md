@@ -117,4 +117,7 @@ fake build --target appservice
 
 ## Moving your data to Azure
 To migrate the currently hardcoded Bond film data to Azure you'll need an Azure account - a free option is available to experiment with. For Bond film data storage I'll be making use of the [Table storage](https://azure.microsoft.com/en-us/services/storage/tables/) and [Blob container](https://azure.microsoft.com/en-us/services/storage/blobs/) services of Azure to store NoSQL style document data and media (mainly images) respectively.
+
 _**Note** you can of course store your data elsewhere: static file, some other NoSQL store, some relational store._ 
+
+**Note** [Azure storage is pretty cheap](https://azure.microsoft.com/en-us/pricing/details/storage/blobs/); e.g. Block Blob storage is currently < £0.02 per GB/month with other similarly small charges per 10,000 Read/Write operations. 
