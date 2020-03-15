@@ -140,21 +140,15 @@ I'm going to use the Azure Table service to created data stores for the Bond fil
 <table>
 <tr>
 <td>1.</td>
-<td>dddd</td>
-<td rowspan=3>xxx</td>
+<td>Select your StorageAccount then scroll down the options list to the Table service option.</td>
+<td rowspan=3>IMAGE HERE</td>
 </tr>
 <tr>
 <td>2.</td>
-<td>dddddddd</td>
+<td>Click on Tables</td>
 </tr>
 <tr>
 <td>3.</td>
-<td>dddddddddddd</td>
+<td>Click the blue '+' to add a new table</td>
 </tr>
 </table>
-|||
-|:---|---|
-|1 Select your StorageAccount then scroll down the options list to the Table service option.
-<br/>2 Click on Tables
-
-3 Click the blue '+' to add a new table||
