@@ -125,7 +125,15 @@ _**Note** you can of course store your data elsewhere: static file, some other N
 ### Creating a Storage account
 |||
 |:---|---:|
-|Login to your [Azure portal]¥(https://portal.azure.com/) and you'll see a **Create a resource** menu option in the left navigation bar.  Click this and scroll down to the **Storage** item to view the **Storage account** option. |fred|
-|At this point I would recommend clicking the Quickstart tutorial which will guide you through the setup of your storage account - just accept the defaults, you'll need to create a new Resource group if you don't have one already.||
+|Login to your [Azure portal](https://portal.azure.com/) and you'll see a **Create a resource** menu option in the left navigation bar.  Click this and scroll down to the **Storage** item to view the **Storage account** option. |IMAGE HERE|
+|At this point I would recommend clicking the **Quickstart** tutorial which will guide you through the setup of your storage account - just accept the defaults, you'll need to create a new **Resource group** if you don't have one already.|IMAGE HERE|
 
+#### Obtaining your account key data
+Once your storage account is created you can get access to your _account key_ and _connection string_. From you **Storage account** click on the _Access keys_ menu option to view the keys and connection strings that Azure has generated for you. 
+**Note** you can refresh these at any time if you believe they may have been compromised.
 
+IMAGE HERE
+
+### Creating a Table Store
+
+I'm going to use the Azure Table service to created data stores for the Bond film data. These tables are unstructured "NoSQL" type stores. For this section we'll create three stores BondFilm (general film data including the main characters), TheEnemy (a list of foes, indexed by film) and TheGirls (a list of Bond girls, again indexed by film). 
