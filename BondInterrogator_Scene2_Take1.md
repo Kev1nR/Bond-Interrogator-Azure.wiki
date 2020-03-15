@@ -122,6 +122,11 @@ _**Note** you can of course store your data elsewhere: static file, some other N
 
 **Note** [Azure storage is pretty cheap](https://azure.microsoft.com/en-us/pricing/details/storage/blobs/); e.g. Block Blob storage is currently < £0.02 per GB/month with other similarly small charges per 10,000 Read/Write operations. 
 
-### Creating a Storage account 
+### Creating a Storage account
+
+|aaa|bbb|
 |:***|***:|
+|$$$|¢¢¢|
+
+
 |Login to your Azure portal and you'll see a Create a resource menu option in the left navigation bar.  Click this and scroll down to the Storage item to view the Storage account option. |fred|
