@@ -137,7 +137,8 @@ IMAGE HERE
 ### Creating a Table Store
 
 I'm going to use the Azure Table service to created data stores for the Bond film data. These tables are unstructured "NoSQL" type stores. For this section we'll create three stores **BondFilm** (general film data including the main characters), **TheEnemy** (a list of foes, indexed by film) and **TheGirls** (a list of Bond girls, again indexed by film).
-
+<table>
+</table>
 |||
 |:---|---|
 |1 Select your StorageAccount then scroll down the options list to the Table service option.
