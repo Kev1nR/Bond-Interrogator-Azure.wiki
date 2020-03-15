@@ -154,15 +154,10 @@ I'm going to use the Azure Table service to created data stores for the Bond fil
 </table>
 
 The BondFilm table is structured as follows:
+<br/>&nbsp;&nbsp;SequenceId integer
+<br/>&nbsp;&nbsp;Title string
+<br/>&nbsp;&nbsp;Synopsis string
+<br/>&nbsp;&nbsp;Bond string
+<br/>&nbsp;&nbsp;M string
+<br/>&nbsp;&nbsp;Q string
 
-SequenceId integer
-
-Title string
-
-Synopsis string
-
-Bond string
-
-M string
-
-Q string
