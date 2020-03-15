@@ -188,6 +188,16 @@ As you'd expect **Blob containers** are for storing **Blobs** (binary large obje
 4. To create a Blob media item - 
     1. click the _Upload _option, 
     2. select a file from your local filesystem, 
-    3. Before you click the **Upload **button click on the _Advanced _dropdown and type the film's _Sequence id_ into the "Upload to folder" text box (e.g. Dr. No = 1, From Russia with Love = 2, ...); this will add some structure to the **bond-film-media** container by segregating the media items according to the film id.
+    3. Before you click the **Upload** button click on the _Advanced_ dropdown and type the film's _Sequence id_ into the "Upload to folder" text box (e.g. Dr. No = 1, From Russia with Love = 2, ...); this will add some structure to the **bond-film-media** container by segregating the media items according to the film id.
     4. Click upload and wait for the upload to complete.
 5. Now we have a number of images uploaded we can reference them in the website; however, at the moment they have long, and possibly unintuitive, URLs like **https://?????storageaccount.blob.core.windows.net/bond-film-media/1/dr**. no bond.jpg, but what we'd like is some means to reference each media item in a consistent way and for this we can make use of _metadata_. 
+
+<table>
+<tr>
+<td>Click on a media blob item to open its property page then scroll to the bottom until you see the empty Metadata collection. Metadata is configurable in any way you like and, for these character images, we'll use a combination of SequenceId and Character name to form a key into each image. The metadata can be anything you want but the aim here is just to make all blob items consistently accessible so we'll use this combination for each of the character images.</td>
+<td rowspan=2>IMAGE HERE</td>
+</tr>
+<td>Note for a quick start guide to using Azure blob containers see here. Specifically for consideration around Blob container naming conventions see here.</td>
+<tr></tr>
+</table>
+That's all for this section, next we'll look at the code to pull data from Azure for inclusion in the app.
