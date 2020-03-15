@@ -141,7 +141,6 @@ I'm going to use the Azure Table service to created data stores for the Bond fil
 |||
 |:---|---|
 |1 Select your StorageAccount then scroll down the options list to the Table service option.
-
-2 Click on Tables
+<br/>2 Click on Tables
 
 3 Click the blue '+' to add a new table||
