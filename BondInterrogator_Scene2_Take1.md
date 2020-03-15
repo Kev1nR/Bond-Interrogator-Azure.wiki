@@ -132,6 +132,7 @@ _**Note** you can of course store your data elsewhere: static file, some other N
 <td>At this point I would recommend clicking the **Quickstart** tutorial which will guide you through the setup of your storage account - just accept the defaults, you'll need to create a new **Resource group** if you don't have one already.</td>
 <td>IMAGE HERE<\td>
 </tr>
+</table>
 
 #### Obtaining your account key data
 Once your storage account is created you can get access to your _account key_ and _connection string_. From you **Storage account** click on the _Access keys_ menu option to view the keys and connection strings that Azure has generated for you. 
