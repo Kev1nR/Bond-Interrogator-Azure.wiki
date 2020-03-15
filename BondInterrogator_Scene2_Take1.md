@@ -126,7 +126,4 @@ _**Note** you can of course store your data elsewhere: static file, some other N
 
 |aaa|bbb|
 |:---|---:|
-|$$$|¢¢¢|
-
-
 |Login to your Azure portal and you'll see a Create a resource menu option in the left navigation bar.  Click this and scroll down to the Storage item to view the Storage account option. |fred|
