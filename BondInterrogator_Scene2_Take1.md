@@ -64,3 +64,6 @@ _arm-template.json_: Locate the variables section and change "_safe_" to "_bond-
         "insights": "[concat(variables('prefix'), '-insights')]"
     },
 ```
+#### ALERT <start>: *****************************
+
+#### ALERT <end>: *****************************
