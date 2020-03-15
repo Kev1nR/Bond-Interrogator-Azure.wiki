@@ -54,7 +54,7 @@ _build.fsx_: change the `resourceGroupName` to
 and a little further down change ``DeploymentName = "SAFE-template-deploy"`` to `DeploymentName = "bond-interrogator"`.
 _arm-template.json_: Locate the variables section and change "_safe_" to "_bond-interrogator_"
 
-```js
+```json
 "variables": {
         "environment": "[toLower(parameters('environment'))]",
         "prefix": "[concat('bond-interrogator-', variables('environment'))]",
