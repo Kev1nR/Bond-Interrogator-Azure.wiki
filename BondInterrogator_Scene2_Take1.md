@@ -138,6 +138,19 @@ IMAGE HERE
 
 I'm going to use the Azure Table service to created data stores for the Bond film data. These tables are unstructured "NoSQL" type stores. For this section we'll create three stores **BondFilm** (general film data including the main characters), **TheEnemy** (a list of foes, indexed by film) and **TheGirls** (a list of Bond girls, again indexed by film).
 <table>
+<tr>
+<td>1.</td>
+<td>dddd</td>
+<td rowspan=3>xxx</td>
+</tr>
+<tr>
+<td>2.</td>
+<td>dddddddd</td>
+</tr>
+<tr>
+<td>3.</td>
+<td>dddddddddddd</td>
+</tr>
 </table>
 |||
 |:---|---|
