@@ -125,7 +125,7 @@ _**Note** you can of course store your data elsewhere: static file, some other N
 ### Creating a Storage account
 
 |aaa|bbb|
-|:***|***:|
+|:---|---:|
 |$$$|¢¢¢|
 
 
