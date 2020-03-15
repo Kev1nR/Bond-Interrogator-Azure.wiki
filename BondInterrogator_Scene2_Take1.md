@@ -101,3 +101,16 @@ Those new parameter keys need to be reflected in your _**build.fsx**_ script, so
 let storageaccountname = Environment.environVarOrDefault "storageaccountname" ""
 let storageaccountkey = Environment.environVarOrDefault "storageaccountkey" ""
 ```
+
+After editing the _arm-template.json_ and _build.fsx_ the fake command to deploy your site is:The
+
+```js
+fake build --target appservice
+     -e subscriptionId=<subId>
+     -e clientId=<clientId>
+     -e storageaccountname=<storageAccountName>
+     -e storageaccountkey=<storageAccountKey>
+     -e environment=<environment> (optional)
+     -e location=<location> (optional)
+     -e pricingTier=<pricingTier> (optional)
+```
