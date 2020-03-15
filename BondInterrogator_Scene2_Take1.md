@@ -50,6 +50,17 @@ you'll also need to edit the `authenticateDevice` arguments a few lines down to 
 
 To personalise your app a bit more also make the following changes:
 _build.fsx_: change the `resourceGroupName` to 
-`let resourceGroupName = "bond-interrogator-" + environment` a
+`let resourceGroupName = "bond-interrogator-" + environment`
 and a little further down change ``DeploymentName = "SAFE-template-deploy"`` to `DeploymentName = "bond-interrogator"`.
 _arm-template.json_: Locate the variables section and change "_safe_" to "_bond-interrogator_"
+
+```js
+"variables": {
+        "environment": "[toLower(parameters('environment'))]",
+        "prefix": "[concat('bond-interrogator-', variables('environment'))]",
+        "appServicePlan": "[concat(variables('prefix'), '-web-host')]",
+        "web": "[concat(variables('prefix'), '-web')]",
+        "storage": "[concat('bi', variables('environment'), 'storage')]",
+        "insights": "[concat(variables('prefix'), '-insights')]"
+    },
+```
