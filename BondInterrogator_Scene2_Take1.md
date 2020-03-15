@@ -121,3 +121,5 @@ To migrate the currently hardcoded Bond film data to Azure you'll need an Azure 
 _**Note** you can of course store your data elsewhere: static file, some other NoSQL store, some relational store._ 
 
 **Note** [Azure storage is pretty cheap](https://azure.microsoft.com/en-us/pricing/details/storage/blobs/); e.g. Block Blob storage is currently < £0.02 per GB/month with other similarly small charges per 10,000 Read/Write operations. 
+
+### Creating a Storage account 
