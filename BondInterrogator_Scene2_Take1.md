@@ -194,10 +194,11 @@ As you'd expect **Blob containers** are for storing **Blobs** (binary large obje
 
 <table>
 <tr>
-<td>Click on a media blob item to open its property page then scroll to the bottom until you see the empty Metadata collection. Metadata is configurable in any way you like and, for these character images, we'll use a combination of SequenceId and Character name to form a key into each image. The metadata can be anything you want but the aim here is just to make all blob items consistently accessible so we'll use this combination for each of the character images.</td>
+<td>Click on a media blob item to open its property page then scroll to the bottom until you see the empty <i>Metadata</i> collection. Metadata is configurable in any way you like and, for these character images, we'll use a combination of <i>SequenceId</i> and <i>Character</i> name to form a key into each image. The metadata can be anything you want but the aim here is just to make all blob items consistently accessible so we'll use this combination for each of the character images.</td>
 <td rowspan=2>IMAGE HERE</td>
 </tr>
-<td>Note for a quick start guide to using Azure blob containers see here. Specifically for consideration around Blob container naming conventions see here.</td>
+<td><strong>Note</strong> for a quick start guide to using Azure blob containers see <a href="https://docs.microsoft.com/en-us/azure/storage/blobs/storage-quickstart-blobs-portal">here</a>. Specifically for consideration around <i>Blob container</i> naming conventions see <a href="https://docs.microsoft.com/en-gb/rest/api/storageservices/naming-and-referencing-containers--blobs--and-metadata">here</a>.</td>
 <tr></tr>
 </table>
+
 That's all for this section, next we'll look at the code to pull data from Azure for inclusion in the app.
