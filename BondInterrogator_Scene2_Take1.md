@@ -36,10 +36,20 @@ fake build --target appservice
 
 however, this resulted in an exception being thrown that made reference to a missing _tenant ID_. If you examine your recently created **app registration** on Azure you should see that a _tenant ID_ is listed, so take a copy of this to pass to the command above. You'll notice there is no _-e tenantId=<tenantId>_ option in the build command so, at this point, you'll need to edit the _build.fsx_ script to accept it.
 
-Open _build.fsx_ and find the **ArmTemplate** target; there you'll see the environment handlers for `subscriptionId`, `clientId`, etc. Add the following to accept a _tenantId_.
+Open _build.fsx_ and find the **ArmTemplate** target; there you'll see the environment handlers for `subscriptionId`, `clientId`, etc. Add the following to accept a _tenantId_:
 
 ```f#
 let tenantId = try Environment.environVar "tenantId"
                |> Guid.Parse with _ -> 
                       failwith "Invalid Tenant ID. This should be the Tenant ID of a Native application registered in Azure with permission to create resources in your subscription."
 ```
+you'll also need to edit the `authenticateDevice` arguments a few lines down to change
+```f#
+|> authenticateDevice Trace.trace { ClientId = clientId; TenantId = Some tenantId }
+```
+
+To personalise your app a bit more also make the following changes:
+_build.fsx_: change the `resourceGroupName` to 
+`let resourceGroupName = "bond-interrogator-" + environment` a
+and a little further down change ``DeploymentName = "SAFE-template-deploy"`` to `DeploymentName = "bond-interrogator"`.
+_arm-template.json_: Locate the variables section and change "_safe_" to "_bond-interrogator_"
