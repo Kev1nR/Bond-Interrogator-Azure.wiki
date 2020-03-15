@@ -123,10 +123,15 @@ _**Note** you can of course store your data elsewhere: static file, some other N
 **Note** [Azure storage is pretty cheap](https://azure.microsoft.com/en-us/pricing/details/storage/blobs/); e.g. Block Blob storage is currently < £0.02 per GB/month with other similarly small charges per 10,000 Read/Write operations. 
 
 ### Creating a Storage account
-|||
-|:---|---:|
-|Login to your [Azure portal](https://portal.azure.com/) and you'll see a **Create a resource** menu option in the left navigation bar.  Click this and scroll down to the **Storage** item to view the **Storage account** option. |IMAGE HERE|
-|At this point I would recommend clicking the **Quickstart** tutorial which will guide you through the setup of your storage account - just accept the defaults, you'll need to create a new **Resource group** if you don't have one already.|IMAGE HERE|
+<table>
+<tr>
+<td>Login to your [Azure portal](https://portal.azure.com/) and you'll see a **Create a resource** menu option in the left navigation bar.  Click this and scroll down to the **Storage** item to view the **Storage account** option.</td>
+<td>IMAGE HERE<\td>
+</tr>
+<tr>
+<td>At this point I would recommend clicking the **Quickstart** tutorial which will guide you through the setup of your storage account - just accept the defaults, you'll need to create a new **Resource group** if you don't have one already.</td>
+<td>IMAGE HERE<\td>
+</tr>
 
 #### Obtaining your account key data
 Once your storage account is created you can get access to your _account key_ and _connection string_. From you **Storage account** click on the _Access keys_ menu option to view the keys and connection strings that Azure has generated for you. 
