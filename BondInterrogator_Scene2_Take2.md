@@ -10,7 +10,7 @@ In this section we add some of the UI components that will enable us to view the
 ## Displaying the usual protagonists
 Now that we've created some new Azure datasets we first need to replace our hardcoded Bond film data with dta pulled from Azure. In the previous version our _/api/films_ route simply returned this data:
 ```f#
-get "/api/films" (fun next ctx -&gt;
+get "/api/films" (fun next ctx ->
    task {
           let movieList = [ {SequenceId = 1; Title = "Dr. No"; Synopsis = "Dr.No synopsis";
                              Bond = "Sean Connery"; M = Some "Bernard Lee"; Q = None;
@@ -34,12 +34,12 @@ That data now resides in Azure tables so we need to retrieve it from there and r
 
 The first thing we need to do is add some references to our server project that will allow us to retrieve our data. Open up the _Server/Server.fsproj_ file and add these lines:
 ```f#
-&lt;ItemGroup&gt;
-      &lt;PackageReference Include="Microsoft.Azure.Cosmos.Table" Version="1.0.4" /&gt;       &lt;PackageReference Include="Microsoft.Azure.DocumentDB.Core" Version="2.4.2" /&gt;       &lt;PackageReference Include="Microsoft.Azure.Storage.Blob" Version="11.0.0" /&gt;  
-&lt;/ItemGroup&gt;
+<ItemGroup>
+      <PackageReference Include="Microsoft.Azure.Cosmos.Table" Version="1.0.4" />       <PackageReference Include="Microsoft.Azure.DocumentDB.Core" Version="2.4.2" />       <PackageReference Include="Microsoft.Azure.Storage.Blob" Version="11.0.0" />  
+</ItemGroup>
 ```
 Add the `open&nbsp;Microsoft.Azure.Cosmos.Table` reference to the _Server/Server.fs_ and then the following lines 
-```f#let storageConnString = "CONNECT_STR" |&gt; tryGetEnv |&gt; Option.defaultValue "" let storageAccount = CloudStorageAccount.Parse(storageConnString) 
+```f#let storageConnString = "CONNECT_STR" |> tryGetEnv |> Option.defaultValue "" let storageAccount = CloudStorageAccount.Parse(storageConnString) 
 // Create the table client. 
 let tableClient = storageAccount.CreateCloudTableClient() 
 let table = tableClient.GetTableReference("BondFilm") 
@@ -62,7 +62,7 @@ Excluding **TheGirls** and the **TheEnemy** collections for the moment - I'll re
 ```f#
 let movieList = 
     table.ExecuteQuery(query)
-  |&gt; Seq.map (fun f -&gt;
+  |> Seq.map (fun f ->
               let sequenceId = int f.RowKey
               let title = if f.Properties.ContainsKey("Title") 
                           then f.Properties.["Title"].StringValue
@@ -81,10 +81,10 @@ let movieList =
                       else None
                {SequenceId = sequenceId; Title = title; Synopsis = synopsis;
                 Bond = Some {Name="James Bond"; Actor=bond; ImageURI = None };
-                M = m |&gt; Option.map (fun actor -&gt; {Name="M"; Actor=actor; ImageURI = None });
-                Q = q |&gt; Option.map (fun actor -&gt; {Name="Q"; Actor=actor; ImageURI = None });
+                M = m |> Option.map (fun actor -> {Name="M"; Actor=actor; ImageURI = None });
+                Q = q |> Option.map (fun actor -> {Name="Q"; Actor=actor; ImageURI = None });
                })
-  |&gt; Seq.toList
+  |> Seq.toList
   ```
 
 **Note** that I've change the _Bond_, _M_ and _Q_ items to _Character option_ types and included an _ImageURI_ property which we'll use to retrieve a character image later (remember we set these up as part of the previous section dealing with the Azure Blob container?). 
@@ -107,7 +107,7 @@ type BondFilm = {
 
 You should be able to start up the website now and navigate to `<a href="http://localhost:8085/api/films">http://localhost:8085/api/films</a>` to view the data returned from Azure, but first you'll need to setup a _CONNECT_STR_ environment variable. To do this copy your Azure Table access key (see <a href="http://utterlyuseless.home.blog/bond-interrogator-part-2-azure/">http://utterlyuseless.home.blog/bond-interrogator-part-2-azure/</a> _Obtaining your account key data_), open a command prompt and set an environment variable - e.g. in Windows the command would be (note: you'll need to restart your PC to set this - **SETX** is a static entry in your environment variables table):
 ```
-setx  CONNECT_STR &lt;_insert your account key here&gt;_
+setx  CONNECT_STR <_insert your account key here>_
 ```
 
 Navigating to `<a href="http://localhost:8085/api/films">http://localhost:8085/api/films</a>` should now return something like 
@@ -125,22 +125,22 @@ let getEnemies bondFilmSequenceId =
     tableClient.GetTableReference("TheEnemy")
                .ExecuteQuery(
                    TableQuery().Where(sprintf "PartitionKey eq '%d'" bondFilmSequenceId))
-    |&gt; Seq.map (fun e -&gt; { Name = e.Properties.["Character"].StringValue;
+    |> Seq.map (fun e -> { Name = e.Properties.["Character"].StringValue;
                            Actor = e.Properties.["Actor"].StringValue; ImageURI = None })
 
 let getGirls bondFilmSequenceId =
     tableClient.GetTableReference("TheGirls")
                .ExecuteQuery(
                    TableQuery().Where(sprintf "PartitionKey eq '%d'" bondFilmSequenceId))
-    |&gt; Seq.map (fun e -&gt; { Name = e.Properties.["Character"].StringValue; 
+    |> Seq.map (fun e -> { Name = e.Properties.["Character"].StringValue; 
                            Actor = e.Properties.["Actor"].StringValue; ImageURI = None })
 ```
 
 Here we query each of the tables' data by the Bond film's _sequenceId_ returning a sequence of _Character_ types. We can now add these to the _movieList_ collection: \
 Modify the _movieList_ Seq.map function to include the new collections
 ```f#
-let theEnemy = getEnemies sequenceId |&gt; Seq.toList
-let theGirls = getGirls sequenceId |&gt; Seq.toList 
+let theEnemy = getEnemies sequenceId |> Seq.toList
+let theGirls = getGirls sequenceId |> Seq.toList 
 ```
 
 Then include them in the returned **BondFilm** recordset \
@@ -154,15 +154,15 @@ The only thing that remains to fulfill our new **BondFilm** type is to provide t
 
 Copy _Server/AzureServices.fs_ from the git repository. After setting up Azure references this file contains two public functions _listBondMedia_ and _getBondMediaCharacterURI._ \ 
 Similar to the code for fetching Azure Table data, here we create a `CloudStorageAccount` object with the _CONNECT_STR_ connection string, but instead of creating a table client we create a `CloudBlobClient `and retrieve the required `CloudBlobContainer `reference from it. \ 
-`CloudBlobContainer `has a `ListBlobs `method that accepts a string 'key' and a boolean _useFlatBlobListing_ arguments. The method returns an `IEnumerable&lt;IListBlobItem&gt;`, but we want Blobs of specific type `CloudBlockBlob` so apply a filter as below: (**Note **a number of classes are derived from `IListBlobItem`, but for our purpose - storage of images - `CloudBlockBlob `is the one to use. For more information see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/understanding-block-blobs--append-blobs--and-page-blobs">here</a>).
+`CloudBlobContainer `has a `ListBlobs `method that accepts a string 'key' and a boolean _useFlatBlobListing_ arguments. The method returns an `IEnumerable<IListBlobItem>`, but we want Blobs of specific type `CloudBlockBlob` so apply a filter as below: (**Note **a number of classes are derived from `IListBlobItem`, but for our purpose - storage of images - `CloudBlockBlob `is the one to use. For more information see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/understanding-block-blobs--append-blobs--and-page-blobs">here</a>).
 
 ```f#
 let blobs = cloudBlobContainer.ListBlobs(filmId, true)
-                |&gt; Seq.filter (fun item -&gt;
+                |> Seq.filter (fun item ->
                                 match item with
-                                | :? CloudBlockBlob -&gt; true
-                                | _ -&gt; false)
-                |&gt; Seq.map (fun item -&gt; item :?&gt; CloudBlockBlob)
+                                | :? CloudBlockBlob -> true
+                                | _ -> false)
+                |> Seq.map (fun item -> item :?> CloudBlockBlob)
 ```
 
 This module also includes a private function _isCharacter_ that parses the Blob's metadata and filters the requested _character_ from the returned list.
@@ -170,16 +170,16 @@ This module also includes a private function _isCharacter_ that parses the Blob'
 let getBondMediaCharacterURI sequenceId character =
     let blob =
         listBondMediaBlobs sequenceId
-        |&gt; Seq.filter (isCharacter character)
-        |&gt; Seq.tryHead
-        |&gt; Option.map (fun b -&gt; b.Uri.AbsoluteUri)
+        |> Seq.filter (isCharacter character)
+        |> Seq.tryHead
+        |> Option.map (fun b -> b.Uri.AbsoluteUri)
     blob
 ```
 
 ### Coding the UI
 
 At this point we have a service that retrieves data from Azure data repositories, creates our objects and returns JSON representations, so next we need to display that data on the page. This requires several changes but we'll end up displaying each of our Bond characters as a set of  "cards" containing an image and some information about them. The end result will be something like this 
-[[images\bi_2.png]]
+[[images/bi_2.png]]
 
  #### Adding the cards
 
