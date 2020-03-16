@@ -40,7 +40,7 @@ The first thing we need to do is add some references to our server project that 
       <PackageReference Include="Microsoft.Azure.Storage.Blob" Version="11.0.0" />  
 </ItemGroup>
 ```
-Add the `open&nbsp;Microsoft.Azure.Cosmos.Table` reference to the _Server/Server.fs_ and then the following lines 
+Add the `open Microsoft.Azure.Cosmos.Table` reference to the _Server/Server.fs_ and then the following lines 
 ```f#
 let storageConnString = "CONNECT_STR" |> tryGetEnv |> Option.defaultValue "" let storageAccount = CloudStorageAccount.Parse(storageConnString) 
 // Create the table client. 
@@ -53,7 +53,7 @@ let query =
              "PartitionKey", QueryComparisons.Equal, "BondFilm"))
 ```
 
-The first line `let&nbsp;storageConnString&nbsp;=&nbsp;...` allows us to supply the secret connection string at runtime - in this case via an OS environment variable, but in practice from an encrypted, inaccessible config file say. \ 
+The first line `let storageConnString = ...` allows us to supply the secret connection string at runtime - in this case via an OS environment variable, but in practice from an encrypted, inaccessible config file say. \
 Next we create a `CloudStorageAccount` object, then a `CloudTableclient` and finally get a reference to our **BondFilm** table. This will allow us to execute a query against the **BondFilm** table by passing a `TableQuery` object to it; so, the above code also sets up a `TableQuery` object querying the **BondFilm** table via its _PartitionKey_.
 
 Now replace the hard-coded _movieList_ with one comprising data obtained from our Azure table. The following code executes our **BondFilm** query to return a sequence of Azure Table **BondFilm** data which we map to the **BondFilm** type. It does this by retrieving named property values form the returned data set e.g. 
@@ -151,8 +151,8 @@ let theGirls = getGirls sequenceId |> Seq.toList
 ```
 
 Then include them in the returned **BondFilm** recordset \
-`TheEnemy&nbsp;=&nbsp;theEnemy;` \
-`TheGirls&nbsp;=&nbsp;theGirls` 
+`TheEnemy = theEnemy;` \
+`TheGirls = theGirls` 
 
 Navigating to `<a href="http://localhost:8085/api/films">http://localhost:8085/api/films</a>` should now include **TheEnemy** and **TheGirls** collections.
 
