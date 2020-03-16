@@ -112,7 +112,7 @@ type BondFilm = {
  }
  ```
 
-You should be able to start up the website now and navigate to http://localhost:8085/api/films to view the data returned from Azure, but first you'll need to setup a _CONNECT_STR_ environment variable. To do this copy your Azure Table access key (see http://utterlyuseless.home.blog/bond-interrogator-part-2-azure/ _Obtaining your account key data_), open a command prompt and set an environment variable - e.g. in Windows the command would be (note: you'll need to restart your PC to set this - **SETX** is a static entry in your environment variables table):
+You should be able to start up the website now and navigate to http://localhost:8085/api/films to view the data returned from Azure, but first you'll need to setup a _CONNECT_STR_ environment variable. To do this copy your Azure Table access key (see [Scene 2, Take 1](https://github.com/Kev1nR/Bond-Interrogator-Azure/wiki/BondInterrogator_Scene2_Take1) _Obtaining your account key data_), open a command prompt and set an environment variable - e.g. in Windows the command would be (note: you'll need to restart your PC to set this - **SETX** is a static entry in your environment variables table):
 ```
 setx  CONNECT_STR <_insert your account key here>_
 ```
@@ -150,18 +150,20 @@ let theEnemy = getEnemies sequenceId |> Seq.toList
 let theGirls = getGirls sequenceId |> Seq.toList 
 ```
 
-Then include them in the returned **BondFilm** recordset \
-`TheEnemy = theEnemy;` \
-`TheGirls = theGirls` 
+Then include them in the returned **BondFilm** recordset 
+```f#
+TheEnemy = theEnemy
+TheGirls = theGirls 
+```
 
-Navigating to `<a href="http://localhost:8085/api/films">http://localhost:8085/api/films</a>` should now include **TheEnemy** and **TheGirls** collections.
+Navigating to http://localhost:8085/api/films should now include **TheEnemy** and **TheGirls** collections.
 
-The only thing that remains to fulfill our new **BondFilm** type is to provide the _ImageURI_ property, which means implementing code to query the Azure Blob container data. \ 
+The only thing that remains to fulfill our new **BondFilm** type is to provide the _ImageURI_ property, which means implementing code to query the Azure Blob container data. \
 > **Warning:** I got some weird namespace clashes when I included references to both  `Microsoft.Azure.Cosmos.Table` and  `Microsoft.Azure.Storage.Blob`, so I moved the latter into its own `AzureServices `module and then referenced that module from _Server/Server.fs_.
 
-Copy _Server/AzureServices.fs_ from the git repository. After setting up Azure references this file contains two public functions _listBondMedia_ and _getBondMediaCharacterURI._ \ 
-Similar to the code for fetching Azure Table data, here we create a `CloudStorageAccount` object with the _CONNECT_STR_ connection string, but instead of creating a table client we create a `CloudBlobClient `and retrieve the required `CloudBlobContainer `reference from it. \ 
-`CloudBlobContainer `has a `ListBlobs `method that accepts a string 'key' and a boolean _useFlatBlobListing_ arguments. The method returns an `IEnumerable<IListBlobItem>`, but we want Blobs of specific type `CloudBlockBlob` so apply a filter as below: (**Note **a number of classes are derived from `IListBlobItem`, but for our purpose - storage of images - `CloudBlockBlob `is the one to use. For more information see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/understanding-block-blobs--append-blobs--and-page-blobs">here</a>).
+Copy _Server/AzureServices.fs_ from the git repository. After setting up Azure references this file contains two public functions _listBondMedia_ and _getBondMediaCharacterURI._ \
+Similar to the code for fetching Azure Table data, here we create a `CloudStorageAccount` object with the _CONNECT_STR_ connection string, but instead of creating a table client we create a `CloudBlobClient `and retrieve the required `CloudBlobContainer `reference from it. \
+`CloudBlobContainer` has a `ListBlobs` method that accepts a string 'key' and a boolean _useFlatBlobListing_ arguments. The method returns an `IEnumerable<IListBlobItem>`, but we want Blobs of specific type `CloudBlockBlob` so apply a filter as below: (**Note** a number of classes are derived from `IListBlobItem`, but for our purpose - storage of images - `CloudBlockBlob` is the one to use. For more information see <a href="https://docs.microsoft.com/en-us/rest/api/storageservices/understanding-block-blobs--append-blobs--and-page-blobs">here</a>).
 
 ```f#
 let blobs = cloudBlobContainer.ListBlobs(filmId, true)
@@ -186,7 +188,7 @@ let getBondMediaCharacterURI sequenceId character =
 ### Coding the UI
 
 At this point we have a service that retrieves data from Azure data repositories, creates our objects and returns JSON representations, so next we need to display that data on the page. This requires several changes but we'll end up displaying each of our Bond characters as a set of  "cards" containing an image and some information about them. The end result will be something like this 
-[[images/bi_2.png]]
+[[images/BI_2.png]]
 
  #### Adding the cards
 
