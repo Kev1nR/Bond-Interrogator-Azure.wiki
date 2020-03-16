@@ -35,7 +35,7 @@ dotnet new SAFE --layout fulma-hero --deploy azure -o Bond-Interrogator-Azure
 
 If you created new from the SAFE template you will see the "Hero" version of the Counter app. If you cloned the *Bond-Interrogator-Azure* you will see the following:
 
-![Bond Interrogator - Scene 1](https://github.com/Kev1nR/Bond-Interrogator-Wiki/blob/master/bi.png)
+[[images/bi.png]]
 
 ## Coding the Bond Interrogator
 I'll be using the Visual Studio Code editor for this project, it has good support for the F# syntax via the Ionide plug-in and includes integrated Git and terminal functionality, but any suitable substitute will do.
@@ -341,7 +341,7 @@ And that's it; now you should see the burger menu activate when you shrink the b
 
 |Burger menu closed|Burger menu open|
 |:---:|:---:|
-|![Burger menu closed](https://github.com/Kev1nR/Bond-Interrogator-Wiki/blob/master/BurgerClosed.png)|![Burger menu open](https://github.com/Kev1nR/Bond-Interrogator-Wiki/blob/master/BurgerOpen.png)|
+|[[images/BurgerClosed.png]]|[[images/BurgerOpen.png]]|
 
 #### Conclusion
 That's all for this stage. At this point, all being well, you should be able to navigate to the root of the Bond Interrogator app and execute
