@@ -22,7 +22,7 @@ This will create a new SAFE templated application in the current folder. At the 
 
 `--layout fulma-hero` as this provides some nice formatting and component examples; although, for this first step I clear out most of the sample components.
 
-'--deploy azure' - I'm going to us Azure deployment later so I've included it at this point; you don't need to, it won't affect the main thrust of this tutorial and I'll talk about adding separately when I get to it.
+'--deploy azure' - I'm going to us Azure deployment later so I've included it at this point.
 
 The list of template options can be found [here](https://safe-stack.github.io/docs/template-overview/). To setup as I have you can clone my initial repository 
 ```
