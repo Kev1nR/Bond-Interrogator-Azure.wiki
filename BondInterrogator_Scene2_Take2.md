@@ -113,11 +113,9 @@ type BondFilm = {
  ```
 
 You should be able to start up the website now and navigate to http://localhost:8085/api/films to view the data returned from Azure, but first you'll need to setup a _CONNECT_STR_ environment variable. To do this copy your Azure Table access key (see [Scene 2, Take 1](https://github.com/Kev1nR/Bond-Interrogator-Azure/wiki/BondInterrogator_Scene2_Take1) _Obtaining your account key data_), open a command prompt and set an environment variable - e.g. in Windows the command would be (note: you'll need to restart your PC to set this - **SETX** is a static entry in your environment variables table):
-```
-setx  CONNECT_STR <_insert your account key here>_
-```
+<code>setx  CONNECT_STR <i><insert your account key here></i></code>
 
-Navigating to `<a href="http://localhost:8085/api/films">http://localhost:8085/api/films</a>` should now return something like 
+Navigating to http://localhost:8085/api/films should now return something like 
 ```javascript
 [{"SequenceId":1,"Title":"Dr. No","Synopsis":"Dr. No synopsis","Bond":{"Name":"James Bond","Actor":"Sean Connery","ImageURI":""},"M":{"Name":"M","Actor":"Bernard Lee","ImageURI":""},"Q":{"Name":"Q","Actor":"Peter Burton","ImageURI":""}},
 {"SequenceId":2,"Title":"From Russia with Love","Synopsis":"From Russia with Love synopsis","Bond":{"Name":"James Bond","Actor":"Sean Connery","ImageURI":""},"M":{"Name":"M","Actor":"Bernard Lee"},"Q":{"Name":"Q","Actor":"Desmond Llewelyn","ImageURI":""}},
@@ -158,7 +156,7 @@ TheGirls = theGirls
 
 Navigating to http://localhost:8085/api/films should now include **TheEnemy** and **TheGirls** collections.
 
-The only thing that remains to fulfill our new **BondFilm** type is to provide the _ImageURI_ property, which means implementing code to query the Azure Blob container data. \
+The only thing that remains to fulfill our new **BondFilm** type is to provide the _ImageURI_ property, which means implementing code to query the Azure Blob container data.
 > **Warning:** I got some weird namespace clashes when I included references to both  `Microsoft.Azure.Cosmos.Table` and  `Microsoft.Azure.Storage.Blob`, so I moved the latter into its own `AzureServices `module and then referenced that module from _Server/Server.fs_.
 
 Copy _Server/AzureServices.fs_ from the git repository. After setting up Azure references this file contains two public functions _listBondMedia_ and _getBondMediaCharacterURI._ \
