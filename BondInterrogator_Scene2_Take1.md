@@ -169,7 +169,7 @@ The BondFilm table is structured as follows:
 
 So, for example, the first row in that table looks like this
 
-[[image/Bondfilm table.png]]
+[[images/Bondfilm table.png]]
 
 Similarly create tables for TheEnemy and TheGirls. Both these tables are character information tables and have the same structure e.g. 
 
