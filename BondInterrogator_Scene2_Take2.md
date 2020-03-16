@@ -3,7 +3,7 @@ Welcome back to the next stage of the **Bond Interrogator** **SAFE-Stack** tutor
 
 > The complete code for this section is contained in **Scene2** of the Github repository. To clone the **Scene2** code issue the following comand in your git folder 
 ```
-`git clone --single-branch --branch Scene2 <a href="https://github.com/Kev1nR/Bond-Interrogator.git">https://github.com/Kev1nR/Bond-Interrogator.git</a>
+git clone --single-branch --branch Scene2 <a href="https://github.com/Kev1nR/Bond-Interrogator.git">https://github.com/Kev1nR/Bond-Interrogator.git</a>
 ```
 In this section we add some of the UI components that will enable us to view the data we moved to Azure in the previous section.
 
@@ -33,13 +33,16 @@ That data now resides in Azure tables so we need to retrieve it from there and r
 ### Querying the Azure table repository
 
 The first thing we need to do is add some references to our server project that will allow us to retrieve our data. Open up the _Server/Server.fsproj_ file and add these lines:
-```f#
+```xml
 <ItemGroup>
-      <PackageReference Include="Microsoft.Azure.Cosmos.Table" Version="1.0.4" />       <PackageReference Include="Microsoft.Azure.DocumentDB.Core" Version="2.4.2" />       <PackageReference Include="Microsoft.Azure.Storage.Blob" Version="11.0.0" />  
+      <PackageReference Include="Microsoft.Azure.Cosmos.Table" Version="1.0.4" />
+      <PackageReference Include="Microsoft.Azure.DocumentDB.Core" Version="2.4.2" />
+      <PackageReference Include="Microsoft.Azure.Storage.Blob" Version="11.0.0" />  
 </ItemGroup>
 ```
 Add the `open&nbsp;Microsoft.Azure.Cosmos.Table` reference to the _Server/Server.fs_ and then the following lines 
-```f#let storageConnString = "CONNECT_STR" |> tryGetEnv |> Option.defaultValue "" let storageAccount = CloudStorageAccount.Parse(storageConnString) 
+```f#
+let storageConnString = "CONNECT_STR" |> tryGetEnv |> Option.defaultValue "" let storageAccount = CloudStorageAccount.Parse(storageConnString) 
 // Create the table client. 
 let tableClient = storageAccount.CreateCloudTableClient() 
 let table = tableClient.GetTableReference("BondFilm") 
@@ -55,7 +58,11 @@ Next we create a `CloudStorageAccount` object, then a `CloudTableclient` and fin
 
 Now replace the hard-coded _movieList_ with one comprising data obtained from our Azure table. The following code executes our **BondFilm** query to return a sequence of Azure Table **BondFilm** data which we map to the **BondFilm** type. It does this by retrieving named property values form the returned data set e.g. 
 ```f#
-let title = if f.Properties.ContainsKey("Title") then f.Properties.["Title"].StringValue else ""
+let title = if f.Properties.ContainsKey("Title")
+            then 
+                f.Properties.["Title"].StringValue 
+            else 
+                ""
 ```
 
 Excluding **TheGirls** and the **TheEnemy** collections for the moment - I'll return to them soon - our remodelled _movieList_ is now populated so:
@@ -105,7 +112,7 @@ type BondFilm = {
  }
  ```
 
-You should be able to start up the website now and navigate to `<a href="http://localhost:8085/api/films">http://localhost:8085/api/films</a>` to view the data returned from Azure, but first you'll need to setup a _CONNECT_STR_ environment variable. To do this copy your Azure Table access key (see <a href="http://utterlyuseless.home.blog/bond-interrogator-part-2-azure/">http://utterlyuseless.home.blog/bond-interrogator-part-2-azure/</a> _Obtaining your account key data_), open a command prompt and set an environment variable - e.g. in Windows the command would be (note: you'll need to restart your PC to set this - **SETX** is a static entry in your environment variables table):
+You should be able to start up the website now and navigate to http://localhost:8085/api/films to view the data returned from Azure, but first you'll need to setup a _CONNECT_STR_ environment variable. To do this copy your Azure Table access key (see http://utterlyuseless.home.blog/bond-interrogator-part-2-azure/ _Obtaining your account key data_), open a command prompt and set an environment variable - e.g. in Windows the command would be (note: you'll need to restart your PC to set this - **SETX** is a static entry in your environment variables table):
 ```
 setx  CONNECT_STR <_insert your account key here>_
 ```
@@ -150,7 +157,7 @@ Then include them in the returned **BondFilm** recordset \
 Navigating to `<a href="http://localhost:8085/api/films">http://localhost:8085/api/films</a>` should now include **TheEnemy** and **TheGirls** collections.
 
 The only thing that remains to fulfill our new **BondFilm** type is to provide the _ImageURI_ property, which means implementing code to query the Azure Blob container data. \ 
-> ** Warning: ** I got some weird namespace clashes when I included references to both  `Microsoft.Azure.Cosmos.Table` and  `Microsoft.Azure.Storage.Blob`, so I moved the latter into its own `AzureServices `module and then referenced that module from _Server/Server.fs_.
+> **Warning:** I got some weird namespace clashes when I included references to both  `Microsoft.Azure.Cosmos.Table` and  `Microsoft.Azure.Storage.Blob`, so I moved the latter into its own `AzureServices `module and then referenced that module from _Server/Server.fs_.
 
 Copy _Server/AzureServices.fs_ from the git repository. After setting up Azure references this file contains two public functions _listBondMedia_ and _getBondMediaCharacterURI._ \ 
 Similar to the code for fetching Azure Table data, here we create a `CloudStorageAccount` object with the _CONNECT_STR_ connection string, but instead of creating a table client we create a `CloudBlobClient `and retrieve the required `CloudBlobContainer `reference from it. \ 
