@@ -1,5 +1,29 @@
 # The Bond Interrogator - Scene 1
+
 ## A SAFE-stack tutorial
+<!-- TOC -->
+
+- [The Bond Interrogator - Scene 1](#the-bond-interrogator---scene-1)
+  - [A SAFE-stack tutorial](#a-safe-stack-tutorial)
+    - [Setting up the environment](#setting-up-the-environment)
+  - [Coding the Bond Interrogator](#coding-the-bond-interrogator)
+    - [The Top-level configuration files](#the-top-level-configuration-files)
+    - [The application source files](#the-application-source-files)
+      - [Shared](#shared)
+      - [Client](#client)
+        - [Imports and model client-model state:](#imports-and-model-client-model-state)
+        - [Message handling:](#message-handling)
+        - [Initialisation and updates :](#initialisation-and-updates)
+        - [The UI:](#the-ui)
+      - [Server](#server)
+        - [There are a few more things to note:](#there-are-a-few-more-things-to-note)
+    - [Adding Burger menu handling](#adding-burger-menu-handling)
+      - [Conclusion](#conclusion)
+      - [Resources](#resources)
+        - [Sample code resources](#sample-code-resources)
+
+<!-- /TOC -->
+
 This tutorial is both a record for myself and, maybe, a helpful step-by-step guide to developing a website with the SAFE-Stack. I'm familiar with - and a great fan of - F# but, despite a few decades as a developer, I've unintentionally managed to avoid much in the way of web-development, so for me this is going to be a foray into that arena too.
 
 The finished website will be a Bond film catalogue along with rating/reviews and will exercise all the components of the SAFE-Stack. This first blog section deals with setting up the environment and getting to work on the basic page: a title page with drop-down film selector.
@@ -14,7 +38,7 @@ dotnet new -i SAFE.Template
 ```
 This adds a `dotnet` SAFE template to the available dotnet templates collection.
 
-The next step is to create a new SAFE app. There are a number of options for this; the basic option that accepts all the defaults is to run 
+The next step is to create a new SAFE app. There are a number of options for this; the basic option that accepts all the defaults is to run
 ```
 dotnet new SAFE
 ```
@@ -24,7 +48,7 @@ This will create a new SAFE templated application in the current folder. At the 
 
 '--deploy azure' - I'm going to us Azure deployment later so I've included it at this point.
 
-The list of template options can be found [here](https://safe-stack.github.io/docs/template-overview/). To setup as I have you can clone my initial repository 
+The list of template options can be found [here](https://safe-stack.github.io/docs/template-overview/). To setup as I have you can clone my initial repository
 ```
 git clone --single-branch --branch Scene1 https://github.com/Kev1nR/Bond-Interrogator-Azure.git
 ```
@@ -64,11 +88,12 @@ The [FAKE](https://fake.build/) builder is commonly used for F# build/test/deplo
 The *arm-template.json* contains application configuration information for azure deployment. It won't be present if you didn't select that option if/when you used the SAFE template generator, but I won't be doing anything with it at this stage anyway, so don't worry about it.
 
 ### The application source files
-If you started from scratch with the SAFE template then it will have created Server/Client/Shared folder within a src folder. 
+If you started from scratch with the SAFE template then it will have created Server/Client/Shared folder within a src folder.
+
 #### Shared
 The *src/Share/Shared.fs* contains the `BondFilm` and `Character` models. As the file name implies this model structure is shared across the Server and Client components. We'll be building on this as the project grows but for now the model components are-
 ```f#
- type Character = { Name: string; Actor: string } 
+ type Character = { Name: string; Actor: string }
 ```
 This defines an F# Record type named `Character` with fields `Name` and `Actor`, both of type string.
 ```f#
@@ -77,11 +102,12 @@ type BondFilm = {
     Title: string
     Synopsis: string
     Bond: string
-    M: string option 
+    M: string option
     Q: string option
     TheEnemy: Character list
     TheGirls: Character list}
 ```
+
 #### Client
 The standard SAFE template sample project is a counter application which contains the entire client code within the *src/Client/Client.fs* file: intialisation, message processing, UI and the Elmish Program loop. In this project I've followed the structure of the SAFE Dojo and split out the strictly Elmish program loop set up into *src/Client/Client.fs*, the initialisation, message processing, UI is in the *src/Client/App.fs*. Also in the Client folder is the *index.html* and *Client.fsproj* and the public folder containing static distribution files such as images.
 
@@ -109,9 +135,9 @@ module Client
 
 So what's happening here?  Well, after some references to `Elmish` and our own `App` modules we start the program loop with `Program.mkProgram init update view`. The `Program.mkProgram` takes an initialiser, an updater and a view component (these are now contained within our *App.fs* file) and sets up the Elmish Model-View-Update message loop. We pipe this through some debugging stages, but the next important stage is `Program.withReactBatched "elmish-app"` which is responsible for rendering the react view inside the "**elmish-app**" placeholder (this is in *index.html*). Finally we pipe into `Program.run`, which starts the MVU loop, initially with `init`, but subsequently with the output resulting from changes in `update`.
 
-Next up is *App.fs*. There's a lot going on in this file so I'll tackle it in stages. 
+Next up is *App.fs*. There's a lot going on in this file so I'll tackle it in stages.
 
-##### Imports and model client-model state: 
+##### Imports and model client-model state:
 Copy the following code into *App.fs*, this sets up dependencies and implements a state model that we'll use within the client.
 ```f#
 module App
@@ -127,10 +153,10 @@ module App
  type ServerState =
    | Idle
    | Loading
-   | ServerError of string 
+   | ServerError of string
 
-(* The model holds data that you want to keep track of while the application is running in this case, 
-we are keeping track of selection of Bond films from the dropdown selector. 
+(* The model holds data that you want to keep track of while the application is running in this case,
+we are keeping track of selection of Bond films from the dropdown selector.
 The initial value will be requested from server *)
  type Model =
       {
@@ -142,28 +168,28 @@ The initial value will be requested from server *)
       }
 ```
 
-##### Message handling: 
-next add a very simple message handler. At this point we only need worry about whether we have Bond films loaded to select from, and to do something when the selection changes. 
+##### Message handling:
+next add a very simple message handler. At this point we only need worry about whether we have Bond films loaded to select from, and to do something when the selection changes.
 
 ```f#
-(* The Msg type defines what events/actions can occur while the application is running the 
-state of the application changes *only* in reaction to these events *) 
+(* The Msg type defines what events/actions can occur while the application is running the
+state of the application changes *only* in reaction to these events *)
 type Msg = | BondFilmListLoaded of BondFilm list
            | BondFilmSelected of BondFilm
 ```
 
-##### Initialisation and updates : 
+##### Initialisation and updates :
 `initialFilms()` is our api call to retrieve a list of all Bond films in our database. Following that the `init` function is the same `init` that is passed to the Elmish `Program.mkProgram`, it sets a default initialisation value for our Bond film and issues that along with a command to load Bond films via the api.
 Finally the `update` function is the same `update` function that is passed to the Elmish `Program.mkProgram` and is responsible for capturing and forwarding (or directly handling in this case) updates to our model and any subsequent commands.
 In the cases below the message processor either initialises a default state (`BondFilmListLoaded`) or updates existing state (`BondFilmSelected`).
-Let's examine the message processing a bit more closely. The `update` function gets a new message `msg: Msg` and the current model state `currentModel : Model`. At this stage the updater simply matches against the msg and acts accordingly: 
+Let's examine the message processing a bit more closely. The `update` function gets a new message `msg: Msg` and the current model state `currentModel : Model`. At this stage the updater simply matches against the msg and acts accordingly:
 if we have a `BondFilmListLoaded` message then the pattern matches its films payload and updates `currentModel` to populate the dropdown films list; similarly a `BondFilmSelected` message is pattern matched to extract the film details, update the `currentModel` and populate the film title and synopsis details on the page; there is also a default message handler. In all cases the new model (if changed) is returned along with a `Cmd.none` message, that effectively ends the message processing.
 ```f#
 let initialFilms () =
  Fetch.fetchAs<BondFilm list> "/api/films"
  (* defines the initial state and initial command (= side-effect) of the application *)
  let init () : Model * Cmd<Msg> =
-     let initialModel = { 
+     let initialModel = {
                         ValidationError = None;
                       ServerState = Loading;
           BondFilm = None;
@@ -173,9 +199,9 @@ let initialFilms () =
          Cmd.OfPromise.perform initialFilms () BondFilmListLoaded
      initialModel, loadBondFilmsCmd
 
- (* The update function computes the next state of the application based on the current state 
-and the incoming events/messages It can also run side-effects (encoded as commands) like calling 
-the server via Http. These commands in turn, can dispatch messages to which the update function 
+ (* The update function computes the next state of the application based on the current state
+and the incoming events/messages It can also run side-effects (encoded as commands) like calling
+the server via Http. These commands in turn, can dispatch messages to which the update function
 will react.*)
  let update (msg : Msg) (currentModel : Model) : Model * Cmd<Msg> =
      match currentModel.BondFilmList, msg with
@@ -184,18 +210,18 @@ will react.*)
          let nextModel = { currentModel with BondFilm = Some b; CurrentFilm = Some b.SequenceId }
          nextModel, Cmd.none
      | _, BondFilmListLoaded films ->
-         let nextModel = { 
+         let nextModel = {
              ValidationError = None;
              ServerState = Loading;
              BondFilm = None;
              BondFilmList = Some films;
              CurrentFilm = None }
          nextModel, Cmd.none
-     | _ -> currentModel, Cmd.none 
+     | _ -> currentModel, Cmd.none
 ```
 
 ##### The UI:
-is mostly based on the generated Hero code, but with much of it stripped out (there is a lot of UI in the generated page that I'll be using later) and modified for this first pass, e.g. I've modified the `href` links in the `Navbar` and found a small graphic for the *007* icon. The biggest change was adding the dropdown films list which was a little more difficult than I expected, but scouring the **Fulma** and **Bulma** sites finally got me to a working version - interesting take away here is that the list is populated via options processing and yield statement constructs. 
+is mostly based on the generated Hero code, but with much of it stripped out (there is a lot of UI in the generated page that I'll be using later) and modified for this first pass, e.g. I've modified the `href` links in the `Navbar` and found a small graphic for the *007* icon. The biggest change was adding the dropdown films list which was a little more difficult than I expected, but scouring the **Fulma** and **Bulma** sites finally got me to a working version - interesting take away here is that the list is populated via options processing and yield statement constructs.
 Notice that the dropdown item click event dispatches a `BondFilmSelected` message with a `BondFilm` payload.
 ```F#
 Dropdown.menu [ ]
@@ -206,12 +232,12 @@ Dropdown.menu [ ]
             for m in films do
               yield Dropdown.Item.a
                 [
-                  Dropdown.Item.IsActive ( model.CurrentFilm 
+                  Dropdown.Item.IsActive ( model.CurrentFilm
                                            |> Option.fold (fun _ id -> id = m.SequenceId) false )
                   Dropdown.Item.Props
                      [ OnClick ( fun _ -> dispatch (BondFilmSelected m)) ]
                  ] [str m.Title ]
-        | _ -> yield Dropdown.Item.a [ ] [str "<Empty>" ] ] ] ] ] ] ] 
+        | _ -> yield Dropdown.Item.a [ ] [str "<Empty>" ] ] ] ] ] ] ]
 ```
 
 **Notice also** that these components have been extracted into small functions that provide conditional output - conditional on the parameters passed in. these functions are then called from the appropriate section of the containing `view` function.
@@ -235,7 +261,7 @@ The last 2 files to examine in the *Client* folder are *Client.fsproj* and *inde
          <Compile Include="Client.fs" />
      </ItemGroup>
      <Import Project="..\..\.paket\Paket.Restore.targets" />
-</Project> 
+</Project>
 ```
 
 The *index.html* is a very simple html file that, most importantly, sets the placeholder for the `elmish-app`. Recall that we reference this placeholder with *Client.fs* when we issued the command <code>Program.withReactBatched "**elmish-app**"</code>.
@@ -249,10 +275,11 @@ The *index.html* is a very simple html file that, most importantly, sets the pla
       <link rel="shortcut icon" type="image/png" href="/favicon.png"/>
     </head>
     <body>
-        <div id="elmish-app"></div> 
+        <div id="elmish-app"></div>
     </body>
  </html>
 ```
+
 #### Server
 At this point the *Server* folder contains just a few files: *paket.reference*, *Server.fsproj* and *Server.fs*. Like *Client.fsproj*, *Server.fsproj* contains the dependency references and ordering, you'll notice that we also list *..\Shared\Shared.fs* in here; an important concept of the SAFE stack is that we can easily share components between Client and Server like this.
 ```xml
@@ -268,13 +295,13 @@ At this point the *Server* folder contains just a few files: *paket.reference*, 
          <Compile Include="Server.fs" />
      </ItemGroup>
      <Import Project="..\..\.paket\Paket.Restore.targets" />
-</Project> 
+</Project>
 ```
 
 The work of providing data to our app, and dispatching data from it is performed by *Server.fs*. From the originally generated *Server.fs* files I've changed very little; after some assignments, and before the server pipeline is configured and run, I've hard-coded a list of `BondFilm` items to serve up to our client (truncated here so refer to the repo for this step).
 ```f#
 let webApp = router {
-  get "/api/films" (fun next ctx -> 
+  get "/api/films" (fun next ctx ->
         task {
              let movieList =
                 [
@@ -283,25 +310,26 @@ let webApp = router {
                  {SequenceId = 3; Title = "Goldfinger...}
                 ]
             return! json movieList next ctx
-            }) } 
+            }) }
 ```
+
 ##### There are a few more things to note:
 * There is only one route here but more can be listed one after the other, the route that is followed is the first match so take care of ordering where you use wild card placeholders.
 * The route is wrapped as a task {} so it runs asynchronously
 * The `return!` from the task presents the payload as *json* due to the serializer <code>return! **json** movieList next ctx</code>
 
 ### Adding Burger menu handling
-We'll add *Burger menu* handling to enhance the responsive design. The effect of this will be to move the Navmenu items into a burger menu when displayed on a tablet or smaller screen. 
-The changes required are all applied to the *App.fs* file. 
+We'll add *Burger menu* handling to enhance the responsive design. The effect of this will be to move the Navmenu items into a burger menu when displayed on a tablet or smaller screen.
+The changes required are all applied to the *App.fs* file.
 Let's first modify the existing `navBrand` function to conditionally display the burger menu. Update the `navBrand` function as follows:
-```f# 
+```f#
 let navBrand isBurgerOpen dispatch =
      Navbar.Brand.div [ ]
          [ Navbar.Item.a
              [ Navbar.Item.Props [] ]
              [ img [ Src "007_tranparent.png"
                      Alt "Logo" ] ]
-           Navbar.burger 
+           Navbar.burger
              [ Modifiers [ ]
                CustomClass (if isBurgerOpen then "is-active" else "")
                Props [
@@ -316,7 +344,7 @@ We need to make a simpler change to the existing `navMenu` function to respond a
 ```f#
 let navMenu isBurgerOpen =
      Navbar.menu [ Navbar.Menu.IsActive isBurgerOpen ]
-     ... 
+     ...
 ```
 Here we just add a new boolean argument `isBurgerOpen` and use it to set the state of the `Navbar.Menu.IsActive` property.
 
@@ -325,8 +353,8 @@ Update `Model` in *App.fs* to add a new property `IsBurgerOpen : bool` then add 
 You'll get an error for the `initialModel` record state now because it doesn't have an `IsBurgerOpen` property, so add it, setting its initial value to false.
 You'll also see an error in the `update` function because we're not handling the `ToggleBurger` DU state of `Msg`, so add the following line to update:
 ```F#
-| _, ToggleBurger -> 
-        { currentModel with 
+| _, ToggleBurger ->
+        { currentModel with
          IsBurgerOpen = not currentModel.IsBurgerOpen }, Cmd.none
 ```
 This will now handle the `ToggleBurger` message updating the model with a toggled version of the `IsBurgerOpen` value.
@@ -335,7 +363,7 @@ The final step in  implementing the burger menu is to update our main view to be
 ```f#
        [ Container.container [ ]
         [ navBrand (model.IsBurgerOpen) dispatch
-          navMenu (model.IsBurgerOpen)] ] 
+          navMenu (model.IsBurgerOpen)] ]
 ```
 And that's it; now you should see the burger menu activate when you shrink the browser down far enough. Clicking on the burger displays your menu items vertically.
 
