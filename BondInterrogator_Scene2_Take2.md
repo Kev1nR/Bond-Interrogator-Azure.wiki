@@ -201,15 +201,16 @@ let getBondMediaCharacterURI sequenceId character =
 At this point we have a service that retrieves data from Azure data repositories, creates our objects and returns JSON representations, so next we need to display that data on the page. This requires several changes but we'll end up displaying each of our Bond characters as a set of  "cards" containing an image and some information about them. The end result will be something like this
 ![Bond characters](images/BI_2.png)
 
- #### Adding the cards
+#### Adding the cards
 
 We'll be displaying character data on "card" components as displayed above. The _card_ component is provided by _Fulma_ and is useful for displaying small pieces of information along with multimedia elements. The main change required here will be to the _App.fs_ code
 
 ##### Code for a *Character card*
 
+Each of these cards contains some boilerplate, mostly static, text along with text and media pulled from the database. We define a `characterCard` function that builds a fulma `Card` with content taken from its `character` argument.
 
 ```fsharp
-let characterCard filmId character =
+let characterCard character =
   let imgURI = character.ImageURI |> Option.defaultValue ""
   let heading = character.Name
   let body = sprintf "Played by %s.%s is ..." character.Actor character.Name
@@ -236,3 +237,28 @@ let characterCard filmId character =
                         ]
                 ] ] ] ]
 ```
+
+The collection of character cards for the selected film is iterated over by the `characters` method yielding a column per character.
+
+```fsharp
+let characters (model : Model) =
+    let characterList = model.BondFilm |> Option.fold (fun _ bf -> [ bf.Bond; bf.M; bf.Q ]) ([])
+
+    let ccs = characterList
+              |> Seq.choose id
+              |> Seq.map (characterCard)
+
+    if ccs |> Seq.isEmpty
+    then
+      Columns.columns [ Columns.CustomClass "features" ] []
+    else
+      Columns.columns [ Columns.CustomClass "features" ]
+        [
+          for cc in ccs do
+            yield cc
+        ]
+```
+
+In **Scene 2** we've brought in Azure in 2 ways: we're now using it as our data store for both text and images - including use of metadata to make data access more intuitive; also, we can now host the website on Azure, as well as running it locally during development.
+
+In the next section, [Scene 3](https://github.com/Kev1nR/Bond-Interrogator-Azure/wiki/BondInterrogator_Scene3), we'll expand the UI significantly, and in the final section (I think), [Scene 4](https://github.com/Kev1nR/Bond-Interrogator-Azure/wiki/BondInterrogator_Scene4), we'll be adding the ability to write information to the Azure data store to facilitate a reviews section.
