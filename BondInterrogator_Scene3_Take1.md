@@ -1,8 +1,8 @@
-# The Bond Interrogator - Scene 2, Take 2: The User Interface
+# The Bond Interrogator - Scene 3, Take 1: Interrogating the Interrogator - adding a review
 
 <!-- TOC -->
 
-- [The Bond Interrogator - Scene 2, Take 2: The User Interface](#the-bond-interrogator---scene-2-take-2-the-user-interface)
+- [The Bond Interrogator - Scene 3, Take : The User Interface](#the-bond-interrogator---scene-2-take-2-the-user-interface)
   - [Displaying the usual protagonists](#displaying-the-usual-protagonists)
     - [Querying the Azure table repository](#querying-the-azure-table-repository)
     - [Querying the Azure Blob container](#querying-the-azure-blob-container)
@@ -12,13 +12,13 @@
 
 <!-- /TOC -->
 
-Welcome back to the next stage of the **Bond Interrogator** **SAFE-Stack** tutorial. If you haven't seen earlier parts yet - and you'd like to - you can find it find them in the Home menu.
+Welcome back to the next stage of the **Bond Interrogator** **SAFE-Stack** tutorial. If you haven't seen earlier parts yet - and you'd like to - you can find them in the Home menu.
 
-> The complete code for this section is contained in **Scene2** of the Github repository. To clone the **Scene2** code issue the following comand in your git folder
+> The complete code for this section is contained in **Scene3-Part1** of the Github repository. To clone the **Scene3 Part1** code issue the following command in your git folder
 ```
-git clone --single-branch --branch Scene2 <a href="https://github.com/Kev1nR/Bond-Interrogator.git">https://github.com/Kev1nR/Bond-Interrogator.git</a>
+git clone --single-branch --branch Scene3-Part1 <a href="https://github.com/Kev1nR/Bond-Interrogator.git">https://github.com/Kev1nR/Bond-Interrogator.git</a>
 ```
-In this section we add some of the UI components that will enable us to view the data we moved to Azure in the previous section.
+The whole of Scene 3 will deal with adding (Take 1), persisting (Take 2) and displaying (Take 3) review data. In this first part we create the review UI and demonstrate an important feature of Elmish, Parent-Child composition.
 
 ## Displaying the usual protagonists
 Now that we've created some new Azure datasets we first need to replace our hardcoded Bond film data with dta pulled from Azure. In the previous version our _/api/films_ route simply returned this data:
