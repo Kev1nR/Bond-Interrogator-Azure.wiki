@@ -5,6 +5,8 @@
 - [The Bond Interrogator - Scene 3, Take 1: Interrogating the Interrogator - adding a review](#the-bond-interrogator---scene-3-take-1-interrogating-the-interrogator---adding-a-review)
   - [Displaying the **Add review** form](#displaying-the-add-review-form)
   - [Parent/Child composition](#parentchild-composition)
+  - [Coding the Add review modal](#coding-the-add-review-modal)
+  - [Coding the Rating component](#coding-the-rating-component)
   - [Displaying the usual protagonists](#displaying-the-usual-protagonists)
     - [Querying the Azure table repository](#querying-the-azure-table-repository)
     - [Querying the Azure Blob container](#querying-the-azure-blob-container)
@@ -34,6 +36,20 @@ The modal form is a child component of the main app and the "star" rating compon
 ## Parent/Child composition
 I really like the way this works, although it took me a while to understand what was going on. The [Elmish documentation for Parent/Child composition](https://elmish.github.io/elmish/parent-child.html) was my first destination, but I admit it didn't get me very far. I found [Steffen Forkmann's article on the subject](https://www.compositional-it.com/news-blog/ui-programming-with-elmish-in-f/) much more helpful, at least after a few re-reads I did. I was able to experiment a bit and start to work out how his (now ubiquitous) counter app fit into my own requirements.
 The simple idea behind Parent/Child composition is that the Child component is effectively an isolated component - it knows nothing about its parent. The parent, however, does have knoweldge of its children, can capture messages emitted by them and cause them to update accordingly; possibly using messages from one child to effect change in another.
+Additionally, this is a tree structure where communication is through the nodes connecting the various gnerations of children, gandchildren, etc.
+
+In the Add review component the tree is:
+ ```
+    App
+     |_ Review
+            |_ Rating
+ ```
+
+**Rating** passes information about *SelectedRating* to **Review**, which passes information about *SelectedRating*, *Reviewer* and *Comments* to **App**. At any point the parent can decide which message to be interested in and which to pass back to the child. For example the **Rating** component reacts to mouse hover movement over its star elements by emitting a <code>HoverRating</code> message, but the **Review** parent is not interested in that so it passes it back. The parent is interested in the <code>SelectedRating</code> message and will consume any payload that it carries.
+
+## Coding the Add review modal
+
+## Coding the Rating component
 
 ## Displaying the usual protagonists
 Now that we've created some new Azure datasets we first need to replace our hardcoded Bond film data with dta pulled from Azure. In the previous version our _/api/films_ route simply returned this data:
