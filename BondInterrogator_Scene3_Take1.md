@@ -7,6 +7,7 @@
   - [Parent/Child composition](#parentchild-composition)
   - [Coding the Add review modal](#coding-the-add-review-modal)
     - [The Add review types](#the-add-review-types)
+    - [The Add review *State*](#the-add-review-state)
   - [Coding the Rating component](#coding-the-rating-component)
   - [Displaying the usual protagonists](#displaying-the-usual-protagonists)
     - [Querying the Azure table repository](#querying-the-azure-table-repository)
@@ -88,7 +89,57 @@ type Msg =
 
 The **Add review** `Model` has a `FilmName` which we will pass into the component at initialisation, this is what we display as the **Add review** modal's title, and a `Review` which will be an empty initialised `Review` type as defined in our parent structure - in the *Shared.fs* file. The **Add review** UI will update this from the user's changes.
 
-The **Add review** `Msg` type handles *User* and *Comment* changes (eventually rating too)
+The **Add review** `Msg` type handles *User* and *Comment* changes (eventually rating too), the clicking of the **Submit** button and cancelling the review - either by clicking off the modal, or by explicitly clicking the **Cancel** button.
+
+### The Add review *State*
+
+The *Review/State.fs* contains code to initialise and then handle state changes for **Add review**.
+
+```fsharp
+module Review.State
+
+open Review.Types
+open Shared
+open Elmish
+
+let init film =
+    let initialModel =
+        {
+            FilmName = film.Title
+            Review =
+                {
+                    SequenceId = film.SequenceId
+                    Rating = 0
+                    Who = ""
+                    Comment = ""
+                    PostedDate = System.DateTime.Now
+                }
+        }
+
+    initialModel
+
+let update (msg : Msg) (currentModel : Model) : Model * Cmd<Msg> =
+    match msg with
+    | UserFieldChanged user ->
+        let newReview = { currentModel.Review with Who = user }
+        let nextModel = { currentModel with Review = newReview }
+        printfn "Changing model to %A" nextModel
+        nextModel, Cmd.none
+    | CommentFieldChanged comment ->
+        let newReview = { currentModel.Review with Comment = comment }
+        let nextModel = { currentModel with Review = newReview }
+        printfn "Changing model to %A" nextModel
+        nextModel, Cmd.none
+    | SubmitReview review ->
+        let nextModel = { currentModel with Review = review }
+        printfn "New review is %A" nextModel
+        nextModel, Cmd.none
+    | CancelReview -> currentModel, Cmd.none
+```
+
+Again, this is code prior to introducing the rating component.
+
+The *init*
 
 ## Coding the Rating component
 
