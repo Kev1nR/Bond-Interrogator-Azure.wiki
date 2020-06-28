@@ -8,6 +8,8 @@
   - [Coding the Add review modal](#coding-the-add-review-modal)
     - [The Add review types](#the-add-review-types)
     - [The Add review *State*](#the-add-review-state)
+    - [The Add review *View*](#the-add-review-view)
+  - [Setting up the Parent/Child composition](#setting-up-the-parentchild-composition)
   - [Coding the Rating component](#coding-the-rating-component)
   - [Displaying the usual protagonists](#displaying-the-usual-protagonists)
     - [Querying the Azure table repository](#querying-the-azure-table-repository)
@@ -139,7 +141,60 @@ let update (msg : Msg) (currentModel : Model) : Model * Cmd<Msg> =
 
 Again, this is code prior to introducing the rating component.
 
-The *init*
+The *init* function here takes a `BondFilm` that we use to provide a title for our **add review** modal and the `SequenceId` required for the review model.
+
+The *update* function has the same signature as the parent's *update* function (this is not a requirement), but the `Model` and `Msg` types are the **Add review** types. It handles each of its messages by modifying its model's `Review` and then updating its model with the new review. Note that `CancelReview` appears to do nothing, but in fact we will capture this message in the parent (as well as the `SubmitReview` message) to update the main parent's model, closing the **Add review** modal (update the parent model's `ReviewModel`) respectively.
+
+### The Add review *View*
+
+The *Review/View.fs* contains the **Add review** UI code.
+
+```fsharp
+module Review.View
+
+open Fable.React
+open Fable.React.Props
+open Fulma
+open Review.Types
+
+let view (model : Review.Types.Model) (dispatch : Review.Types.Msg -> unit) =
+
+    Modal.modal [ Modal.IsActive true ]
+        [ Modal.background [ Props [ OnClick (fun _ -> dispatch CancelReview) ] ] [ ]
+          Modal.Card.card [ ]
+            [ Modal.Card.head [ ]
+                [ Modal.Card.title [ ]
+                    [ str model.FilmName ]
+                  Delete.delete [ Delete.OnClick (fun _ -> dispatch CancelReview) ] [ ] ]
+              Modal.Card.body [ ]
+                [
+                    div []
+                        [
+                            Input.input
+                                [
+                                    Input.Placeholder "Reviewers name"
+                                    Input.OnChange (fun ev -> dispatch (UserFieldChanged ev.Value))
+                                ]
+
+                            Textarea.textarea
+                                [
+                                    Textarea.Placeholder "Review text"
+                                    Textarea.OnChange (fun ev -> dispatch (CommentFieldChanged ev.Value))
+                                ][]
+                        ]
+                ]
+              Modal.Card.foot [ ]
+                [ Button.button [ Button.Color IsSuccess; Button.OnClick (fun _ -> dispatch (SubmitReview model.Review))  ]
+                    [ str "Submit" ]
+                  Button.button [ ]
+                    [ str "Cancel" ] ] ] ]
+```
+
+Most of this code is the modal configuration (and again I've left out the rating component view code at this point). The `Input` responds to the `OnChange` event by dispatching a `UserFieldChanged` message along with its contents; similarly The `Textarea` responds to its `OnChange` event by dispatching a `CommentFieldChanged` message along with its contents.
+
+## Setting up the Parent/Child composition
+
+
 
 ## Coding the Rating component
 
