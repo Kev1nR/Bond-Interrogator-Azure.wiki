@@ -194,7 +194,44 @@ Most of this code is the modal configuration (and again I've left out the rating
 
 ## Setting up the Parent/Child composition
 
+So now we have an **Add review** component, but no way to load it or interact with it, so the next step will be to wire-up the child component to its parent, the main **App** in this case.
+We're going to use the modal popup view for displaying card details (Character, Gadget) later so we'll add a new type to *App.fs*
 
+```fsharp
+type ModalContent = Review | Character
+```
+
+and extend the existing `App` model to include two new types: `ShowModal` and `ReviewModel`
+
+```fsharp
+type Model =
+    {
+      ValidationError : string option
+      ServerState : ServerState
+      BondFilm : BondFilm option
+      BondFilmList : BondFilm list option
+      CurrentFilm : int option
+      IsBurgerOpen : bool
+      ShowModal: ModalContent option
+      ReviewModel : Review.Types.Model option
+    }
+```
+
+`Showmodal` is a `ModalContent option` - if it's `Some ...` the modal will be enabled, otherwise it's not.
+`ReviewModel` is an option reference to the **Add review** component's model.
+
+We also need to extend the main application component's `Msg` type as follows:
+
+```fsharp
+type Msg =
+| BondFilmListLoaded of BondFilm list
+| BondFilmSelected of BondFilm
+| ToggleBurger
+| AddReview of BondFilm
+| ReviewMsgHandler of Review.Types.Msg * Review.Types.Model
+```
+
+where we've added two new message types `AddReview` is responsible for initialising the **Add review** component and `ReviewMsgHandler`
 
 ## Coding the Rating component
 
