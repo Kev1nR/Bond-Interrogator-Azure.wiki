@@ -6,6 +6,7 @@
   - [Displaying the **Add review** form](#displaying-the-add-review-form)
   - [Parent/Child composition](#parentchild-composition)
   - [Coding the Add review modal](#coding-the-add-review-modal)
+    - [The Add review types](#the-add-review-types)
   - [Coding the Rating component](#coding-the-rating-component)
   - [Displaying the usual protagonists](#displaying-the-usual-protagonists)
     - [Querying the Azure table repository](#querying-the-azure-table-repository)
@@ -45,9 +46,49 @@ In the Add review component the tree is:
             |_ Rating
  ```
 
-**Rating** passes information about *SelectedRating* to **Review**, which passes information about *SelectedRating*, *Reviewer* and *Comments* to **App**. At any point the parent can decide which message to be interested in and which to pass back to the child. For example the **Rating** component reacts to mouse hover movement over its star elements by emitting a <code>HoverRating</code> message, but the **Review** parent is not interested in that so it passes it back. The parent is interested in the <code>SelectedRating</code> message and will consume any payload that it carries.
+**Rating** passes information about *SelectedRating* to **Review**, which passes information about *SelectedRating*, *Reviewer* and *Comments* to **App**. At any point the parent can decide which message to be interested in and which to pass back to the child. For example the **Rating** component reacts to mouse hover movement over its star elements by emitting a `HoverRating` message, but the **Review** parent is not interested in that so it passes it back. The parent is interested in the `SelectedRating` message and will consume any payload that it carries.
 
 ## Coding the Add review modal
+
+For our first pass at the Add review UI we'll ignore, or hard code, the rating value as we'll be adding this as its own component in the next section.
+
+1. Create a new folder *Review* inside *src/Client*
+2. Add a new F# file *Types.fs* to this folder; this will contain the types (messages and model) for our **Add review** UI
+3. Add a new F# file *State.fs* to this folder; this will contain the code to handle state changes, either from initilisation or from message updates.
+4. Add a new F# file *View.fs* to this folder; this will contain the view definition code.
+5. Update the *Client.fsproj* file to refeence these three files; just above the existing Inlude for *Version.fs* add the following three lines:
+
+```fsharp
+<Compile Include=".\Review\Types.fs" />
+<Compile Include=".\Review\State.fs" />
+<Compile Include=".\Review\View.fs" />
+```
+
+### The Add review types
+
+Prior to adding the **Rating** component, the **Add review** types contains the following:
+
+```fsharp
+module Review.Types
+
+open Shared
+
+type Model =
+    {
+        FilmName: string
+        Review: Review
+    }
+
+type Msg =
+    | UserFieldChanged of string
+    | CommentFieldChanged of string
+    | SubmitReview of Review
+    | CancelReview
+```
+
+The **Add review** `Model` has a `FilmName` which we will pass into the component at initialisation, this is what we display as the **Add review** modal's title, and a `Review` which will be an empty initialised `Review` type as defined in our parent structure - in the *Shared.fs* file. The **Add review** UI will update this from the user's changes.
+
+The **Add review** `Msg` type handles *User* and *Comment* changes (eventually rating too)
 
 ## Coding the Rating component
 
@@ -157,7 +198,7 @@ type BondFilm = {
  ```
 
 You should be able to start up the website now and navigate to http://localhost:8085/api/films to view the data returned from Azure, but first you'll need to setup a _CONNECT_STR_ environment variable. To do this copy your Azure Table access key (see [Scene 2, Take 1](https://github.com/Kev1nR/Bond-Interrogator-Azure/wiki/BondInterrogator_Scene2_Take1) _Obtaining your account key data_), open a command prompt and set an environment variable - e.g. in Windows the command would be (note: you'll need to restart your PC to set this - **SETX** is a static entry in your environment variables table):
-<code>setx  CONNECT_STR <i><insert your account key here></i></code>
+`setx  CONNECT_STR <i><insert your account key here></i>`
 
 Navigating to http://localhost:8085/api/films should now return something like
 ```javascript
