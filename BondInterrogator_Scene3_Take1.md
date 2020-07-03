@@ -247,9 +247,10 @@ Just below the `AddReview` message handler we have the `ReviewMsgHandler`, our w
             { currentModel with Review = Some nextChildModel }, Cmd.none
 ```
 
-This demonstrates how Parent/Child composition works, we wrap the child's messages (and model if needed) in something the parent recognises. We apply this message wrapper during creation of the **Add review** view.
-In our main view, below the Bond film drop down
+This demonstrates how Parent/Child composition works, we wrap the child's messages (and model if needed) in something the parent recognises. The `ReviewMsgHandler` is a tuple of `Review.Types.Msg • Review` which wraps the child message, asking with the updated `Review`. We apply this message wrapper during creation of the **Add review** view.
+In our main view, below the Bond film drop down, the following code determines whether or not the modal is displayed:
 
+```fsharp
           Container.container []
             [
               match model.ShowModal with
@@ -269,7 +270,15 @@ In our main view, below the Bond film drop down
               | None ->
                   printfn "Don't show modal"
             ]
+```
 
+The interesting line being
+
+```fsharp
+Review.View.view title r (fun msg -> dispatch (ReviewMsgHandler (msg, r)))
+```
+
+where we see how the child view's `dispatch` function is a higher order function that forwards the child message into another dispatch function that wraps it in its parent's message type; all of this is opaque to the child of course which thinks it is simply dispatching its own message.
 
 ## Coding the Rating component
 
