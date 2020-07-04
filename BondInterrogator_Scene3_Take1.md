@@ -11,7 +11,7 @@
     - [The Add review *View*](#the-add-review-view)
   - [Setting up the Parent/Child composition](#setting-up-the-parentchild-composition)
   - [Coding the Rating component](#coding-the-rating-component)
-    - [Summary](#summary)
+  - [Summary](#summary)
 
 <!-- /TOC -->
 
@@ -470,6 +470,6 @@ We then handle the **Rating component's** messages:
 
 and make needed changes to match up the new model type.
 
-### Summary
+## Summary
 
 In Scene 3 Take 1 we start to introduce user input and have looked at Parent/Child composition. In the next section, [Scene 3, Take 2](https://github.com/Kev1nR/Bond-Interrogator-Azure/wiki/BondInterrogator_Scene3_Take2), we'll add Azure functionality to persist our reviews, and in [Scene 3, Take 3](https://github.com/Kev1nR/Bond-Interrogator-Azure/wiki/BondInterrogator_Scene3_Take3) we'll display film reviews in the UI.
