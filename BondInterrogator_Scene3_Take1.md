@@ -251,25 +251,25 @@ This demonstrates how Parent/Child composition works, we wrap the child's messag
 In our main view, below the Bond film drop down, the following code determines whether or not the modal is displayed:
 
 ```fsharp
-          Container.container []
-            [
-              match model.ShowModal with
-              | Some Review ->
-                    printfn "Show modal for review"
-                    let reviewContent =
-                        match model.BondFilm, model.Review with
-                        | Some bf, Some r ->
-                            let title = bf.Title
-                            Review.View.view title r (fun msg -> dispatch (ReviewMsgHandler (msg, r)))
-                        | _ -> (div [][])
+Container.container []
+[
+    match model.ShowModal with
+    | Some Review ->
+        printfn "Show modal for review"
+        let reviewContent =
+            match model.BondFilm, model.Review with
+            | Some bf, Some r ->
+                let title = bf.Title
+                Review.View.view title r (fun msg -> dispatch (ReviewMsgHandler (msg, r)))
+            | _ -> (div [][])
 
-                    yield reviewContent
-              | Some Character ->
-                  printfn "Show modal for character"
-                  yield (str "This will be character content")
-              | None ->
-                  printfn "Don't show modal"
-            ]
+        yield reviewContent
+    | Some Character ->
+        printfn "Show modal for character"
+        yield (str "This will be character content")
+    | None ->
+        printfn "Don't show modal"
+]
 ```
 
 The interesting line being
@@ -280,10 +280,63 @@ Review.View.view title r (fun msg -> dispatch (ReviewMsgHandler (msg, r)))
 
 where we see how the child view's `dispatch` function is a higher order function that forwards the child message into another dispatch function that wraps it in its parent's message type; all of this is opaque to the child of course which thinks it is simply dispatching its own message.
 
-If you run this now you should see the UI displayed above without the star rating component; it will be functional too, open up the debugger console and, due to the `printf` in the code, you should see the **Who** and **Comment** properties of the `Review` being updated as you type; click the save button and another debug message able the final submitted state.
+If you run this now you should see the UI displayed above without the star rating component; it will be functional too, open up the debugger console and, due to the `printf` in the code, you should see the **Who** and **Comment** properties of the `Review` being updated as you type; click the save button and another debug message displays the final submitted state.
 
 The next step is to create and incorporate the **Rating component**
 
 ## Coding the Rating component
-component
 
+The **Rating component** is the familiar row of stars shown in the UI above. We're pulling this out as a separate component for two reasons: first, this will be another example of Parent/Child composition, second we'll re-use this component in read only form to display average rating later.
+
+This is a fairly small component so we'll place all of its code in one file. Create a *SharedComponents* folder below *Client* and within it create a new file *Rating.fs* with the following contents:
+
+```fsharp
+module Rating
+
+open Elmish
+open Fable.FontAwesome
+open Fable.React
+open Fable.React.Props
+open Fulma
+
+type Model = {HoverRating: int; SelectedRating: int}
+
+type Msg =
+    | HoverRating of int
+    | SelectedRating of int
+
+let init () =
+    {HoverRating = 0; SelectedRating = 0}
+
+let update (msg : Msg) (currentModel : Model) : Model * Cmd<Msg> =
+    match msg with
+    | HoverRating rating ->
+        printfn "Got a HoverRating message with value %d" rating
+        { currentModel with HoverRating = rating }, Cmd.none
+    | SelectedRating rating ->
+        printfn "Got a SelectedRating message with value %d" rating
+        { currentModel with SelectedRating = rating }, Cmd.none
+
+let view isReadOnly maxRating (model : Model) (dispatch : Msg -> unit) =
+    div [ Style [ Float "left" ] ]
+        [
+            for i in 1..maxRating do
+                yield span
+                    [
+                        Style [ Cursor "pointer"]
+                        OnMouseOver (fun _ -> dispatch (HoverRating i))
+                        OnMouseLeave (fun _ -> dispatch (HoverRating 0))
+                        OnClick (fun _ -> dispatch (SelectedRating i))
+                    ]
+                    [
+                        Icon.icon [ Icon.Option.Modifiers [ Modifier.TextColor IsWarning ] ]
+                            [ Fa.i [ (if i <= System.Math.Max (model.SelectedRating, model.HoverRating)
+                                      then Fa.Solid.Star
+                                      else Fa.Regular.Star) ] [ ] ]
+                ]
+        ]
+
+let fiveStarRater = view false 5
+```
+
+Our **Rating component** model is a simple record of containing `HoverRating` - reports the rating value we're currently hovering our  mouse over, and `SelectedRating` - the rating value we click.
