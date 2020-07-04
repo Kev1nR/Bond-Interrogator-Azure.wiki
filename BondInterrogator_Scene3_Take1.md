@@ -11,6 +11,7 @@
     - [The Add review *View*](#the-add-review-view)
   - [Setting up the Parent/Child composition](#setting-up-the-parentchild-composition)
   - [Coding the Rating component](#coding-the-rating-component)
+    - [Summary](#summary)
 
 <!-- /TOC -->
 
@@ -433,4 +434,42 @@ div []
     ]
 ```
 
-in particular note the **`Rating.fiveStarRater`** which renders the star rating component just above the **Reviewer** field. Again we forward **Rating** messages to our local `RatingMsg` message type.
+in particular note the **`Rating.fiveStarRater`** which renders the star rating component just above the **Reviewer** field. Again we intercept **Rating** messages in to our local `RatingMsg` message type.
+
+Of course, as we've changed our **Add review** component, we need to make corresponding changes to the main **App**.
+>This seems a bit closely coupled and fragile to me at the moment, the child components are isolated, but the parents require rippling changes right up the tree; this leads me to believe I'm missing something at the moment. If/when I find out what I'll revisit this.
+
+Back in *App.fs* we need to modify the main app's model so that its `Review` property becomes a `ReviewModel` property:
+
+```fsharp
+ReviewModel : Review.Types.Model option
+```
+
+and similarly for the message handler:
+
+```fsharp
+| ReviewMsgHandler of Review.Types.Msg * Review.Types.Model
+```
+
+We then handle the **Rating component's** messages:
+
+```fsharp
+| Review.Types.RatingMsg rMsg ->
+    match rMsg with
+    | Rating.Msg.HoverRating n ->
+        printf "Got HoverRating changed %A" n
+        let newRating = { childModel.RatingModel with HoverRating = n }
+        let nextChildModel, _ = Review.State.update childMsg { childModel with RatingModel = newRating }
+        { currentModel with ReviewModel = Some nextChildModel }, Cmd.none
+    | Rating.Msg.SelectedRating n ->
+        printf "Got SelectedRating changed %A" n
+        let newRating = { childModel.RatingModel with SelectedRating = n }
+        let nextChildModel, _ = Review.State.update childMsg { childModel with RatingModel = newRating }
+        { currentModel with ReviewModel = Some nextChildModel }, Cmd.none
+```
+
+and make needed changes to match up the new model type.
+
+### Summary
+
+In Scene 3 Take 1 we start to introduce user input and have looked at Parent/Child composition. In the next section, [Scene 3, Take 2](https://github.com/Kev1nR/Bond-Interrogator-Azure/wiki/BondInterrogator_Scene3_Take2), we'll add Azure functionality to persist our reviews, and in [Scene 3, Take 3](https://github.com/Kev1nR/Bond-Interrogator-Azure/wiki/BondInterrogator_Scene3_Take3) we'll display film reviews in the UI.
