@@ -20,7 +20,7 @@ Welcome back to the next stage of the **Bond Interrogator** **SAFE-Stack** tutor
 > The complete code for this section is contained in **Scene3-Part1** of the Github repository. To clone the **Scene3 Part1** code issue the following command in your git folder
 
 ```cmd
-git clone --single-branch --branch Scene3-Part1 https://github.com/Kev1nR/Bond-Interrogator-Azure.git
+git clone --single-branch --branch Scene3-Take1 https://github.com/Kev1nR/Bond-Interrogator-Azure.git
 ```
 
 The whole of Scene 3 will deal with adding (Take 1), persisting (Take 2) and displaying (Take 3) review data. In this first part we create the review UI and demonstrate an important feature of Elmish, Parent-Child composition.
