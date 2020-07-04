@@ -340,3 +340,97 @@ let fiveStarRater = view false 5
 ```
 
 Our **Rating component** model is a simple record of containing `HoverRating` - reports the rating value we're currently hovering our  mouse over, and `SelectedRating` - the rating value we click.
+
+The `init` function simply sets those two values to zero, and `update` handles the `HoverRating` and `SelectedRating` updating the model accordingly.
+
+Most of the complexity for this component lies in the view which loops over 1 to `maxRating` and performs two functions: it adds `MouseOver` and `MouseLeave` dispatchers for `HoverRating`, and a `Click` event dispatcher for `SelectedRating`; it also outputs `maxRating` star symbols that are either filled or not according to the `HoverRating` and `SelectedRating` values.
+
+The  *Rating.fs* contains a partial function `fiveStarRater` that returns a clickable 5 star component.
+
+**Note** the `isReadOnly` argument for the view; this will be used later to create an average rating component.
+
+Wiring this up to the main app requires a number of changes:
+
+First we need to abandon the shared `Review` type and augment the **Add review** component's model so that it now represents a `Rating.Model` as well as a `Review`.
+
+```fsharp
+type Model =
+    {
+        Review: Review
+        RatingModel: Rating.Model
+    }
+```
+
+`RatingModel` is of type `Rating.Model`
+
+Additionally the `Review.Types.Msg` needs to handle the `Rating.Msg` messages so we add
+
+```fsharp
+| RatingMsg of Rating.Msg
+```
+
+to it.
+
+We also nee to update the **Add review** component's state functions to return the new model structure, so the *State.fs* content becomes
+
+```fsharp
+module Review.State
+
+open Rating
+open Review.Types
+open Shared
+open Elmish
+
+let init film =
+    let newReview = {
+                        SequenceId = film.SequenceId
+                        Rating = 0
+                        Who = ""
+                        Comment = ""
+                        PostedDate = System.DateTime.Now
+                    }
+
+    let newRating = Rating.init()
+
+    { Review = newReview; RatingModel = newRating }, Cmd.none
+
+let update (msg : Msg) (currentModel : Model) : Model * Cmd<Msg> =
+    match msg with
+    | RatingMsg msg ->
+        printfn "Got a RatingMsg of %A " msg
+        let newRating, _ = Rating.update msg currentModel.RatingModel
+        let newReview = { currentModel.Review with Rating = newRating.SelectedRating }
+        { currentModel with Review = newReview; RatingModel = newRating }, Cmd.none
+    | ContentChanged review ->
+        printfn "Changing model to %A" review
+        { currentModel with Review = review }, Cmd.none
+    | SubmitReview review ->
+        printfn "New review is %A" review
+        { currentModel with Review = review }, Cmd.none
+    | CancelReview -> currentModel, Cmd.none
+```
+
+where we've updated the retun types of `init` and `update` as well as handling messages from the **Rating component**.
+
+The final change to the **Add review** component is to *View.fs*. Here, after updating to use the new model, we change the modal content to the following:
+
+```fsharp
+div []
+    [
+        Rating.fiveStarRater model.RatingModel (fun msg -> dispatch (RatingMsg (msg)))
+
+        Input.input
+            [
+                Input.Placeholder "Reviewers name"
+                Input.OnChange (fun ev -> dispatch (ContentChanged ({ model.Review with Who = ev.Value})))
+            ]
+
+        Textarea.textarea
+            [
+                Textarea.Placeholder "Review text"
+                Textarea.OnChange (fun ev -> dispatch (ContentChanged ({ model.Review with Comment = ev.Value})))
+            ][]
+    ]
+```
+
+in particular note the **`Rating.fiveStarRater`** which renders the star rating component just above the **Reviewer** field. Again we forward **Rating** messages to our local `RatingMsg` message type.
