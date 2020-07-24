@@ -11,7 +11,7 @@
     - [The Add review *View*](#the-add-review-view)
   - [Setting up the Parent/Child composition](#setting-up-the-parentchild-composition)
   - [Coding the Rating component](#coding-the-rating-component)
-    - [Summary](#summary)
+  - [Summary](#summary)
 
 <!-- /TOC -->
 
@@ -20,7 +20,7 @@ Welcome back to the next stage of the **Bond Interrogator** **SAFE-Stack** tutor
 > The complete code for this section is contained in **Scene3-Part1** of the Github repository. To clone the **Scene3 Part1** code issue the following command in your git folder
 
 ```cmd
-git clone --single-branch --branch Scene3-Part1 https://github.com/Kev1nR/Bond-Interrogator-Azure.git
+git clone --single-branch --branch Scene3-Take1 https://github.com/Kev1nR/Bond-Interrogator-Azure.git
 ```
 
 The whole of Scene 3 will deal with adding (Take 1), persisting (Take 2) and displaying (Take 3) review data. In this first part we create the review UI and demonstrate an important feature of Elmish, Parent-Child composition.
@@ -470,6 +470,6 @@ We then handle the **Rating component's** messages:
 
 and make needed changes to match up the new model type.
 
-### Summary
+## Summary
 
 In Scene 3 Take 1 we start to introduce user input and have looked at Parent/Child composition. In the next section, [Scene 3, Take 2](https://github.com/Kev1nR/Bond-Interrogator-Azure/wiki/BondInterrogator_Scene3_Take2), we'll add Azure functionality to persist our reviews, and in [Scene 3, Take 3](https://github.com/Kev1nR/Bond-Interrogator-Azure/wiki/BondInterrogator_Scene3_Take3) we'll display film reviews in the UI.
