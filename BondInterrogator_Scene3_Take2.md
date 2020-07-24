@@ -17,13 +17,16 @@
 
 Welcome back to the next stage of the **Bond Interrogator** **SAFE-Stack** tutorial. If you haven't seen earlier parts yet - and you'd like to - you can find them in the Home menu.
 
-> The complete code for this section is contained in **Scene3-Part1** of the Github repository. To clone the **Scene3 Part1** code issue the following command in your git folder
+> The complete code for this section is contained in **Scene3-Take2** of the Github repository. To clone the **Scene3-Take2** code issue the following command in your git folder
 
 ```cmd
-git clone --single-branch --branch Scene3-Take1 https://github.com/Kev1nR/Bond-Interrogator-Azure.git
+git clone --single-branch --branch Scene3-Take2 https://github.com/Kev1nR/Bond-Interrogator-Azure.git
 ```
 
-The whole of Scene 3 will deal with adding (Take 1), persisting (Take 2) and displaying (Take 3) review data. In this first part we create the review UI and demonstrate an important feature of Elmish, Parent-Child composition.
+The whole of Scene 3 will deal with adding ([Take 1](https://github.com/Kev1nR/Bond-Interrogator-Azure/wiki/BondInterrogator_Scene3_Take1)), persisting ([Take 2](https://github.com/Kev1nR/Bond-Interrogator-Azure/wiki/BondInterrogator_Scene3_Take2)) and displaying ([Take 3](https://github.com/Kev1nR/Bond-Interrogator-Azure/wiki/BondInterrogator_Scene3_Take3)) review data.\
+In this second part we implement the code that will allow us to post reviews to our Azure repository; it will also calculate the review rating average and count and return this so that we can display this data with the corresponding Bond film.
+
+The end result will be 2 UI implementations: one will display a message inviting you to "Be the first to review...", the other will display the average rating (re-using the **Rating** component from Scene 3 Take 1) and a review count.
 
 ## Displaying the **Add review** form
 
