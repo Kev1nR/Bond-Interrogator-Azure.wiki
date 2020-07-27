@@ -4,6 +4,10 @@
 
 - [The Bond Interrogator - Scene 3, Take 2: Interrogating the Interrogator - posting a review](#the-bond-interrogator---scene-3-take-2-interrogating-the-interrogator---posting-a-review)
   - [Create the **Review** table](#create-the-review-table)
+  - [Adding the **PostReview** endpoint](#adding-the-postreview-endpoint)
+      - [Review entity](#review-entity)
+    - [Retrieving a Review Ratings summary](#retrieving-a-review-ratings-summary)
+      - [including in film retrieval](#including-in-film-retrieval)
   - [Parent/Child composition](#parentchild-composition)
   - [Coding the Add review modal](#coding-the-add-review-modal)
     - [The Add review types](#the-add-review-types)
@@ -34,16 +38,28 @@ Flm with no reviews | Film with reviews
 
 ## Create the **Review** table
 
-The **Review** table is structured as follows:
-_Comment_ String
-_PostedDate_ DateTime
-_Rating_ Int32
+The **Review** table is structured as follows:\
+_Comment_ String\
+_PostedDate_ DateTime\
+_Rating_ Int32\
 _Who_ String
 
 The *PartitionKey* represents the `BondFilm` `SequenceId`.
 The *RowKey* in this case is a `Guid`.
 
 ![The Review table](images/ReviewTable.png)
+
+## Adding the **PostReview** endpoint
+
+#### Review entity
+
+### Retrieving a Review Ratings summary 
+
+#### including in film retrieval
+
+
+
+
 
 Similarly create tables for TheEnemy and TheGirls. Both these tables are character information tables and have the same structure e.g.
 
