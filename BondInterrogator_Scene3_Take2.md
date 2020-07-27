@@ -3,7 +3,7 @@
 <!-- TOC -->
 
 - [The Bond Interrogator - Scene 3, Take 2: Interrogating the Interrogator - posting a review](#the-bond-interrogator---scene-3-take-2-interrogating-the-interrogator---posting-a-review)
-  - [Displaying the **Add review** form](#displaying-the-add-review-form)
+  - [Create the **Review** table](#create-the-review-table)
   - [Parent/Child composition](#parentchild-composition)
   - [Coding the Add review modal](#coding-the-add-review-modal)
     - [The Add review types](#the-add-review-types)
@@ -28,7 +28,26 @@ In this second part we implement the code that will allow us to post reviews to 
 
 The end result will be 2 UI implementations: one will display a message inviting you to "Be the first to review...", the other will display the average rating (re-using the **Rating** component from Scene 3 Take 1) and a review count.
 
-## Displaying the **Add review** form
+Flm with no reviews | Film with reviews 
+--- | ---
+![No reviews](images/Film%20with%20no%20reviews.png)|![Film has reviews](images/Film%20with%20reviews.png)|
+
+## Create the **Review** table
+
+The **Review** table is structured as follows:
+_Comment_ String
+_PostedDate_ DateTime
+_Rating_ Int32
+_Who_ String
+
+The *PartitionKey* represents the `BondFilm` `SequenceId`.
+The *RowKey* in this case is a `Guid`.
+
+![The Review table](images/ReviewTable.png)
+
+Similarly create tables for TheEnemy and TheGirls. Both these tables are character information tables and have the same structure e.g.
+
+![The character info table](images/CharacterInfo&#32;table.png)
 
 The **Add review** form will be a modal popup allowing us to input a star-rating, reviewer name and review comments.
 > **Note:** there is no authentication for this site at this point; that is something I aim to introduce later.
