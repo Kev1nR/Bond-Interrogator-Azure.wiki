@@ -7,6 +7,7 @@
   - [Adding the **PostReview** endpoint](#adding-the-postreview-endpoint)
       - [Review entity](#review-entity)
     - [Retrieving a Review Ratings summary](#retrieving-a-review-ratings-summary)
+    - [The `postReview` endpoint](#the-postreview-endpoint)
       - [including in film retrieval](#including-in-film-retrieval)
   - [Parent/Child composition](#parentchild-composition)
   - [Coding the Add review modal](#coding-the-add-review-modal)
@@ -32,7 +33,7 @@ In this second part we implement the code that will allow us to post reviews to 
 
 The end result will be 2 UI implementations: one will display a message inviting you to "Be the first to review...", the other will display the average rating (re-using the **Rating** component from Scene 3 Take 1) and a review count.
 
-Flm with no reviews | Film with reviews 
+Flm with no reviews | Film with reviews
 --- | ---
 ![No reviews](images/Film%20with%20no%20reviews.png)|![Film has reviews](images/Film%20with%20reviews.png)|
 
@@ -51,9 +52,61 @@ The *RowKey* in this case is a `Guid`.
 
 ## Adding the **PostReview** endpoint
 
+In order to modify an Azure table entity we need to execute an update operation against an Entity representing that table. We're inserting rows into the *Review* table so we need to create a `ReviewEntity` object to interact with.
+
 #### Review entity
 
-### Retrieving a Review Ratings summary 
+In *Server.fs* create a new type near the top of the file
+
+```fsharp
+type ReviewEntity(review : Review) =
+    inherit TableEntity(partitionKey = review.SequenceId.ToString(), rowKey = System.Guid.NewGuid().ToString())
+    new() = ReviewEntity()
+    member val Rating = review.Rating with get, set
+    member val Comment = review.Comment with get, set
+    member val Who = review.Who with get, set
+    member val PostedDate = review.PostedDate with get, set
+
+let reviewTable = tableClient.GetTableReference("Review")
+```
+
+The `ReviewEntity` inherits from the Azure `TableEntity` type and includes public properties to transfer the data. We also create a `TableReference` (`reviewTable`) to the Azure `Review` table.
+
+Now we need a method that uses the `ReviewEntity` to post reviews to the Azure table: this is what the `postReview` function does.
+
+```fsharp
+let postReview (review : Review) =
+        let reviewEntity = ReviewEntity(review)
+        let insertReview = TableOperation.InsertOrReplace(reviewEntity)
+        reviewTable.Execute(insertReview) |> ignore
+```
+
+`postReview` instantiates a `ReviewEnity` with our `review` data, creates an *Insert* operation, finally executing the statement against the `reviewTable` table reference.
+
+### Retrieving a Review Ratings summary
+
+Before implementing the POST endpoint we'll implement code to retrieve a *RatingsSummary* which the `postReview` endpoint will return as a response.\
+The type for this function will be *int -> RatingSummary* where `RatingSummary` is a shared type to be implemented next. The code is fairly simple, it executes a query against our `reviewTable` table reference to retrieve an `int seq` of ratings from all the reviews for the requested film; from this list we calculate an average rating and number of reviews.
+
+```fsharp
+let getReviewSummary filmId = // int -> RatingSummary
+    let ratings = reviewTable.ExecuteQuery(
+                   TableQuery().Where(sprintf "PartitionKey eq '%d'" filmId))
+                  |> Seq.map (fun r -> r.Properties.["Rating"].Int32Value.GetValueOrDefault())
+
+    let ratingSum = ratings |> Seq.sum
+    let ratingCnt = ratings |> Seq.length
+    let avg = if ratingCnt > 0 then ratingSum / ratingCnt else 0
+    { AverageRating = avg; NumReviews = ratingCnt }
+```
+
+
+### The `postReview` endpoint
+
+
+
+
+
 
 #### including in film retrieval
 
