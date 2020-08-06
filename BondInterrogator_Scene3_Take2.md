@@ -100,11 +100,34 @@ let getReviewSummary filmId = // int -> RatingSummary
     { AverageRating = avg; NumReviews = ratingCnt }
 ```
 
-
 ### The `postReview` endpoint
 
+The `postReview` endpoint implements a `POST` verb http, sending its contents (a *Review*) in the `body` of the request.
+In *Server.fs* add the following to the `router` builder.
 
+```fsharp
+let webApp = router {
+    ... // GET routes omitted
+        post "/api/add-review" (fun next ctx ->
+            task {
+                use strm = new StreamReader(ctx.Request.Body)
+                let! conts = strm.ReadToEndAsync()
+                printfn "Body is %A " conts
+                let review = Net.Decode.Auto.fromString<Review>(conts)
+                printfn "Decoded review -> %A" review
 
+                match review with
+                | Ok r ->
+                    postReview r
+                    let rs = getReviewSummary (r.SequenceId)
+                    return! json rs next ctx
+                | Error err ->
+                    return! json (Error err) next ctx
+            })
+    }
+```
+
+**Note** we open a `StreamReader` to read the `request.body` content - I've included a `printf` so that you can see the content in the console. The content will be a `json` string so
 
 
 
