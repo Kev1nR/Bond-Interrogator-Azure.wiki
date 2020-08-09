@@ -5,9 +5,10 @@
 - [The Bond Interrogator - Scene 3, Take 2: Interrogating the Interrogator - posting a review](#the-bond-interrogator---scene-3-take-2-interrogating-the-interrogator---posting-a-review)
   - [Create the **Review** table](#create-the-review-table)
   - [Adding the **PostReview** endpoint](#adding-the-postreview-endpoint)
-      - [Review entity](#review-entity)
+    - [Review entity](#review-entity)
     - [Retrieving a Review Ratings summary](#retrieving-a-review-ratings-summary)
     - [The `postReview` endpoint](#the-postreview-endpoint)
+  - [The `RatingSummary` UI](#the-ratingsummary-ui)
       - [including in film retrieval](#including-in-film-retrieval)
   - [Parent/Child composition](#parentchild-composition)
   - [Coding the Add review modal](#coding-the-add-review-modal)
@@ -54,7 +55,7 @@ The *RowKey* in this case is a `Guid`.
 
 In order to modify an Azure table entity we need to execute an update operation against an Entity representing that table. We're inserting rows into the *Review* table so we need to create a `ReviewEntity` object to interact with.
 
-#### Review entity
+### Review entity
 
 In *Server.fs* create a new type near the top of the file
 
@@ -127,8 +128,13 @@ let webApp = router {
     }
 ```
 
-**Note** we open a `StreamReader` to read the `request.body` content - I've included a `printf` so that you can see the content in the console. The content will be a `json` string so
+**Note** we open a `StreamReader` to read the `request.body` content - I've included a `printf` so that you can see the content in the console. The content will be a `json` string so it needs to be **decoded** into its corresponding type (a `Review`), for this we pass the `body` content to a [`Thoth.json`](https://thoth-org.github.io/Thoth.Json/) decoder: in this case an **Auto decoder** but the **Thoth library** enables exposes decoding functions if required.
 
+Finally, we post the `review`, build a `RatingSummary` and return it.
+
+## The `RatingSummary` UI
+
+The next step in this section is to build a UI for displaying the ratings summary we're returning from the post review; we will also want to return the rating summary as part of the initial film load
 
 
 #### including in film retrieval
