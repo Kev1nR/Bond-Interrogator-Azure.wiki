@@ -120,7 +120,7 @@ let webApp = router {
     }
 ```
 
-**Note** we open a `StreamReader` to read the `request.body` content - I've included a `printf` so that you can see the content in the console. The content will be a `json` string so it needs to be **decoded** into its corresponding type (a `Review`), for this we pass the `body` content to a [`Thoth.json`](https://thoth-org.github.io/Thoth.Json/) decoder: in this case an **Auto decoder** but the **Thoth library** enables exposes decoding functions if required.
+**Note** we open a `StreamReader` to read the `request.body` content - I've included a `printf` so that you can see the content in the console. The content will be a `json` string so it needs to be **decoded** into its corresponding type (a `Review`), for this we pass the `body` content to a [`Thoth.json`](https://thoth-org.github.io/Thoth.Json/) decoder: in this case an **Auto decoder** but the **Thoth library** exposes explicit decoding functions if required.
 
 Finally, we post the `review`, build a `RatingSummary` and return it.
 
@@ -148,11 +148,11 @@ which is handled in our program `update` message handler by the addition of the 
 
 ```
 
-which sets the **BondFilm** film review to the new rating and updates the model.
+this sets the **BondFilm** film review to the new rating and updates the model.
 
 We capture this new rating in the UI component by re-using the `Rating` component from *Scene3 Take1* in its *readonly* state to display the average rating and review count.
 
-Update the `filmInfo` function to include this section; below the Title and just above the Synopsis we add this code -
+Update the `filmInfo` function to include this section: below the Title and just above the Synopsis we add this code -
 
 ```fsharp
 match model.BondFilm with
@@ -174,7 +174,7 @@ match model.BondFilm with
 | None -> yield div [] []
 ```
 
-We first check the number of reviews and if zero just yield a message, otherwise we generate the **Rating** UI; the interesting code is -
+Check the number of reviews and if zero just yield a message, otherwise  generate the **Rating** UI; the interesting code is -
 
 ```fsharp
 Rating.fiveStarRating {SelectedRating = averageRating; HoverRating = 0 }
@@ -187,5 +187,5 @@ let fiveStarRating = view true "none" 5
 ```
 
 ## Summary
-TODO
-In Scene 3 Take 12 we start to introduce user input and have looked at Parent/Child composition. In the next section, [Scene 3, Take 2](https://github.com/Kev1nR/Bond-Interrogator-Azure/wiki/BondInterrogator_Scene3_Take2), we'll add Azure functionality to persist our reviews, and in [Scene 3, Take 3](https://github.com/Kev1nR/Bond-Interrogator-Azure/wiki/BondInterrogator_Scene3_Take3) we'll display film reviews in the UI.
+That completes *Scene 3 Take 2*. In *Scene 3 Take 2* we pulled all the review data for a given film to generate a `RatingSummary` and provided a UI to display it.
+In the next section, [Scene 3, Take 3](https://github.com/Kev1nR/Bond-Interrogator-Azure/wiki/BondInterrogator_Scene3_Take3), we add functionality to request all a films review data and display it in an accordion-style list.
