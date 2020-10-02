@@ -26,7 +26,7 @@ In this second part we implement the code that will allow us to post reviews to 
 
 The end result will be 2 UI implementations: one will display a message inviting you to "Be the first to review...", the other will display the average rating (re-using the **Rating** component from Scene 3 Take 1) and a review count.
 
-Flm with no reviews | Film with reviews
+Film with no reviews | Film with reviews
 --- | ---
 ![No reviews](images/Film%20with%20no%20reviews.png)|![Film has reviews](images/Film%20with%20reviews.png)|
 
